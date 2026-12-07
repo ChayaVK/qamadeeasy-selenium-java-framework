@@ -1,0 +1,53 @@
+# One command starts the shop, a Selenium Grid with Chrome, Firefox and Edge, and runs the tests:
+#   docker compose up --build --abort-on-container-exit --exit-code-from tests
+services:
+
+  shop:                                   # the application under test
+    build: ./qamadeeasy-shop
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 3s
+      retries: 20
+
+  selenium-hub:                           # the Grid: receives tests, sends them to a free browser
+    image: selenium/hub:4.52.0
+    ports:
+      - "4444:4444"                       # open http://localhost:4444 to see the Grid
+
+  chrome:
+    image: selenium/node-chrome:4.52.0
+    shm_size: 2gb
+    depends_on: [selenium-hub]
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=2
+
+  firefox:
+    image: selenium/node-firefox:4.52.0
+    shm_size: 2gb
+    depends_on: [selenium-hub]
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=2
+
+  edge:
+    image: selenium/node-edge:4.52.0
+    shm_size: 2gb
+    depends_on: [selenium-hub]
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_NODE_MAX_SESSIONS=2
+
+  tests:                                  # our framework, run with -Denv=docker
+    build: .
+    depends_on:
+      shop:
+        condition: service_healthy
+      selenium-hub:
+        condition: service_started
+    environment:
+      - ENV=docker
+    volumes:
+      - ./target:/tests/target            # reports come back to your machine

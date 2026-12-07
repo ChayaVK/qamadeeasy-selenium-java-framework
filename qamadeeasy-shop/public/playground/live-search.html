@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live search | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Live search</nav>
+<h1>Live search</h1>
+<p class="muted">Results update while you type. Each change sends a request to /api/products, so you can wait for that response.</p>
+<div class="pg-box"><div class="field" style="max-width:380px"><label for="live">Live product search</label><input id="live" type="search" placeholder="Try: nova, buds, laptop"></div>
+<p class="muted" id="live-count" role="status" data-testid="live-count"></p><ul id="live-results" data-testid="live-results"></ul></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+let t; const box = document.getElementById('live');
+box.addEventListener('input', () => { clearTimeout(t); t = setTimeout(async () => {
+  const q = box.value.trim(); if (!q) { document.getElementById('live-results').innerHTML = ''; document.getElementById('live-count').textContent = ''; return; }
+  const r = await QS.api('/api/products?limit=50&search=' + encodeURIComponent(q));
+  document.getElementById('live-count').textContent = `${r.data.total} results for "${q}"`;
+  document.getElementById('live-results').innerHTML = r.data.items.map((p) => `<li data-testid="live-item">${QS.esc(p.name)}</li>`).join(''); }, 400); });
+</script>
+</body>
+</html>

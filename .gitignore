@@ -1,0 +1,17 @@
+# build output, reports, logs and downloads
+target/
+logs/
+*.log
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# never commit secrets
+.env
+*.local.properties

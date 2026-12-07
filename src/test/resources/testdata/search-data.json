@@ -1,0 +1,6 @@
+[
+  { "term": "nova",   "expectedCount": 5, "mustContain": "Nova" },
+  { "term": "buds",   "expectedCount": 2, "mustContain": "Buds" },
+  { "term": "laptop", "expectedCount": 6, "mustContain": "Laptop" },
+  { "term": "qwerty", "expectedCount": 0, "mustContain": "" }
+]

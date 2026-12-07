@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="cart">
+<div id="site-header"></div>
+<main>
+<h1>Your cart</h1>
+<div id="cart"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+let coupon = '';
+async function render() {
+  const r = await QS.api('/api/cart'); const c = r.data; const box = document.getElementById('cart');
+  QS.refreshCartCount();
+  if (!c.items.length) { box.innerHTML = '<div class="card" data-testid="empty-cart"><h2 style="margin-top:0">Your cart is empty</h2><a class="btn btn-primary" href="/products">Continue shopping</a></div>'; return; }
+  let price = { subtotal: c.subtotal, discount: 0, shipping: c.subtotal >= 999 ? 0 : 49, total: c.subtotal + (c.subtotal >= 999 ? 0 : 49) }, couponMsg = '';
+  if (coupon) { const pr = await QS.api('/api/cart/coupon', { method: 'POST', body: { code: coupon } });
+    if (pr.ok) { price = pr.data; couponMsg = `<span class="badge badge-green" data-testid="coupon-applied">${QS.esc(pr.data.coupon)} applied</span>`; } else { couponMsg = `<span class="error-text" role="alert" data-testid="coupon-error">${QS.esc(pr.data.message)}</span>`; } }
+  box.innerHTML = `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+    <div style="grid-column:span 2;min-width:0;overflow-x:auto"><table aria-label="Cart items" data-testid="cart-table"><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th><span class="hidden">Actions</span></th></tr></thead><tbody>
+    ${c.items.map((i) => `<tr data-testid="cart-row" data-product-id="${i.productId}">
+      <td><a href="/products/${i.productId}">${QS.esc(i.name)}</a></td><td>${QS.money(i.price)}</td>
+      <td><div class="qty" role="group" aria-label="Quantity of ${QS.esc(i.name)}"><button type="button" data-act="dec" aria-label="Decrease quantity">−</button><span data-testid="item-qty">${i.qty}</span><button type="button" data-act="inc" aria-label="Increase quantity">+</button></div></td>
+      <td data-testid="line-total">${QS.money(i.lineTotal)}</td>
+      <td><button class="btn btn-outline btn-sm" type="button" data-act="remove">Remove</button></td></tr>`).join('')}
+    </tbody></table>
+    <div class="row" style="margin-top:12px"><a href="/products">← Continue shopping</a><div class="spacer"></div><button class="btn btn-outline btn-sm" type="button" id="empty-cart">Empty cart</button></div></div>
+    <aside class="card" aria-label="Order summary"><h2 style="margin-top:0">Order summary</h2>
+      <form id="coupon-form" class="row" style="flex-wrap:nowrap;margin-bottom:8px"><input name="code" aria-label="Coupon code" placeholder="Coupon code" value="${QS.esc(coupon)}"><button class="btn btn-outline btn-sm" type="submit">Apply</button></form>
+      <div style="min-height:22px;margin-bottom:8px">${couponMsg}</div>
+      <div class="summary-row"><span>Subtotal</span><span data-testid="subtotal">${QS.money(price.subtotal)}</span></div>
+      ${price.discount ? `<div class="summary-row"><span>Discount</span><span data-testid="discount">− ${QS.money(price.discount)}</span></div>` : ''}
+      <div class="summary-row"><span>Shipping</span><span data-testid="shipping">${price.shipping ? QS.money(price.shipping) : 'Free'}</span></div>
+      <div class="summary-row total"><span>Total</span><span data-testid="total">${QS.money(price.total)}</span></div>
+      <a class="btn btn-gold" style="width:100%;margin-top:12px" href="/checkout${coupon && price.coupon ? '?coupon=' + encodeURIComponent(coupon) : ''}">Proceed to checkout</a>
+      <p class="muted small">Free shipping on orders of ₹999 or more.</p></aside></div>`;
+  document.getElementById('coupon-form').onsubmit = (e) => { e.preventDefault(); coupon = e.target.code.value.trim(); render(); };
+  document.getElementById('empty-cart').onclick = async () => { if (confirm('Remove all items from your cart?')) { await QS.api('/api/cart', { method: 'DELETE' }); QS.toast('Cart emptied'); render(); } };
+}
+document.getElementById('cart').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const row = b.closest('tr'); const id = row.dataset.productId; const qty = Number(row.querySelector('[data-testid="item-qty"]').textContent);
+  let r;
+  if (b.dataset.act === 'remove') r = await QS.api('/api/cart/items/' + id, { method: 'DELETE' });
+  else r = await QS.api('/api/cart/items/' + id, { method: 'PATCH', body: { qty: b.dataset.act === 'inc' ? qty + 1 : qty - 1 } });
+  if (!r.ok) QS.toast(r.data.message, 'error'); else if (b.dataset.act === 'remove') QS.toast('Item removed');
+  render();
+});
+(async () => { if (await QS.requireLogin()) render(); })();
+</script>
+</body>
+</html>

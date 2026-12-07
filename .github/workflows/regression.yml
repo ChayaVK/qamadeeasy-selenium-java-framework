@@ -1,0 +1,81 @@
+# Full regression in Chrome, Firefox and Edge: every night, and on demand from the Actions tab.
+name: Regression - all browsers
+
+on:
+  schedule:
+    - cron: '30 20 * * *'       # every day at 20:30 UTC (2:00 AM in India)
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Suite file to run'
+        type: choice
+        options: [ suites/regression.xml, suites/smoke.xml ]
+        default: suites/regression.xml
+      environment:
+        description: 'Config environment'
+        type: choice
+        options: [ qa, staging ]
+        default: qa
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false            # one browser failing must not cancel the others
+      matrix:
+        browser: [ chrome, firefox, edge ]
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Let Edge use its sandbox on Ubuntu runners
+        if: matrix.browser == 'edge'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Start the QAMadeEasy Shop
+        run: |
+          cd qamadeeasy-shop
+          nohup npm start > ../shop.log 2>&1 &
+          curl --silent --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/api/health
+
+      - name: Run the tests in ${{ matrix.browser }}
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}    # empty if the secret isn't set: users.json is used
+        run: >
+          mvn -B clean test
+          -Dsuite=${{ inputs.suite || 'suites/regression.xml' }}
+          -Denv=${{ inputs.environment || 'qa' }}
+          -Dbrowser=${{ matrix.browser }}
+          -Dheadless=true
+
+      - name: Add a test summary to the run page
+        if: always()
+        run: |
+          echo "### Regression in ${{ matrix.browser }}" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run" target/surefire-reports/*.txt | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || echo "- No results were produced" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the Allure report
+        if: always()
+        run: npx --yes allure-commandline@2.34.0 generate target/allure-results -o target/allure-report --clean
+
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: regression-${{ matrix.browser }}
+          path: |
+            target/reports
+            target/allure-report
+            target/logs
+          retention-days: 14

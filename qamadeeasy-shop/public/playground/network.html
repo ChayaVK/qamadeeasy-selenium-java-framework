@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network and console | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Network and console</nav>
+<h1>Network and console</h1>
+<p class="muted">Buttons that call the API, fail with a server error, answer slowly, log to the console or throw a JavaScript error.</p>
+<div class="pg-box"><div class="row">
+<button class="btn btn-primary" type="button" id="load-products">Load products</button>
+<button class="btn btn-outline" type="button" id="server-error">Call an API that fails (500)</button>
+<button class="btn btn-outline" type="button" id="slow-api">Call a slow API (3 seconds)</button>
+<button class="btn btn-outline" type="button" id="console-log">Write to the console</button>
+<button class="btn btn-danger" type="button" id="js-error">Throw a JavaScript error</button></div></div>
+<div class="pg-box"><h2>Result</h2><p class="out" id="net-out" data-testid="network-result">Nothing yet</p><ul id="net-list" data-testid="network-list"></ul></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const out = (t) => (document.getElementById('net-out').textContent = t);
+document.getElementById('load-products').onclick = async () => { out('Loading…'); const r = await QS.api('/api/products?limit=5');
+  if (!r.ok) { out(`Error ${r.status}`); return; } out(`Loaded ${r.data.items.length} of ${r.data.total} products`);
+  document.getElementById('net-list').innerHTML = r.data.items.map((p) => `<li data-testid="net-item">${QS.esc(p.name)} · ${QS.money(p.price)}</li>`).join(''); };
+document.getElementById('server-error').onclick = async () => { const r = await QS.api('/api/test/status/500'); out(`The server answered ${r.status}: ${r.data.message}`); };
+document.getElementById('slow-api').onclick = async () => { out('Waiting for the slow API…'); const r = await QS.api('/api/test/slow?ms=3000'); out(r.data.message); };
+document.getElementById('console-log').onclick = () => { console.log('Cart total is 24999'); console.warn('Stock is low'); out('Wrote two messages to the console'); };
+document.getElementById('js-error').onclick = () => { out('A JavaScript error was thrown'); setTimeout(() => { throw new Error('Price is undefined'); }, 0); };
+</script>
+</body>
+</html>

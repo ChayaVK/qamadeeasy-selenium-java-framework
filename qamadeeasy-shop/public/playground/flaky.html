@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flaky on purpose | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Flaky on purpose</nav>
+<h1>Flaky on purpose</h1>
+<p class="muted">Content that takes a random 0 to 4 seconds, an API that fails half the time, and a button that moves. Good for practising stable tests.</p>
+<div class="pg-box"><h2>Random delay</h2><button class="btn btn-primary" type="button" id="load">Load the price</button> <span class="out" id="price" data-testid="random-price">not loaded</span></div>
+<div class="pg-box"><h2>API that fails half the time</h2><button class="btn btn-primary" type="button" id="flaky">Call the flaky API</button> <span class="out" id="flaky-out" data-testid="flaky-result">not called</span></div>
+<div class="pg-box"><h2>Button that settles late</h2><p class="muted">The button slides in for one second before it is ready.</p><button class="btn btn-gold" type="button" id="mover" style="transition:transform 1s;transform:translateX(220px)">Buy now</button> <span class="out" id="mover-out" data-testid="mover-result">not clicked</span></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+document.getElementById('load').onclick = async () => { const o = document.getElementById('price'); o.textContent = 'loading…'; const r = await QS.api('/api/test/random-delay'); o.textContent = `₹24,999 (took ${r.data.ms} ms)`; };
+document.getElementById('flaky').onclick = async () => { const r = await QS.api('/api/test/flaky'); document.getElementById('flaky-out').textContent = r.ok ? 'Success' : 'Failed with ' + r.status; };
+setTimeout(() => (document.getElementById('mover').style.transform = 'translateX(0)'), 300);
+document.getElementById('mover').onclick = () => (document.getElementById('mover-out').textContent = 'clicked');
+</script>
+</body>
+</html>

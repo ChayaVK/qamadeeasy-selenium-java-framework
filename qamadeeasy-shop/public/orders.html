@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="orders">
+<div id="site-header"></div>
+<main>
+<h1>My orders</h1>
+<div id="orders"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const statusBadge = (s) => `<span class="badge ${s === 'Placed' ? 'badge-blue' : 'badge-red'}" data-testid="order-status">${s}</span>`;
+(async () => {
+  if (!(await QS.requireLogin())) return;
+  const list = (await QS.api('/api/orders')).data; const box = document.getElementById('orders');
+  if (!list.length) { box.innerHTML = '<div class="card" data-testid="no-orders"><h2 style="margin-top:0">No orders yet</h2><a class="btn btn-primary" href="/products">Start shopping</a></div>'; return; }
+  box.innerHTML = `<table aria-label="Orders" data-testid="orders-table"><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>
+  ${list.map((o) => `<tr data-testid="order-row"><td><a href="/orders/${o.id}">#${o.id}</a></td><td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td><td>${o.items.reduce((s, i) => s + i.qty, 0)}</td><td>${QS.money(o.total)}</td><td>${statusBadge(o.status)}</td></tr>`).join('')}
+  </tbody></table>`;
+})();
+</script>
+</body>
+</html>

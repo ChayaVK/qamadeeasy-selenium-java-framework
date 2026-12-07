@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting for elements | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Waiting for elements</nav>
+<h1>Waiting for elements</h1>
+<p class="muted">Things that appear, change, get enabled or disappear after a delay. Practise smart waiting, not sleeps.</p>
+<div class="pg-box"><h2>Appears after 3 seconds</h2><button class="btn btn-primary" type="button" id="start-load">Load the report</button><div id="report-area"></div></div>
+<div class="pg-box"><h2>Enabled after a delay</h2><button class="btn btn-primary" type="button" id="enable-later" disabled>Continue</button> <span class="muted" id="enable-note">Enables in 4 seconds…</span></div>
+<div class="pg-box"><h2>Text that changes</h2><p>Order status: <strong id="status" data-testid="order-status">Placed</strong></p><button class="btn btn-outline" type="button" id="track">Track order</button></div>
+<div class="pg-box"><h2>Element that goes away</h2><div class="alert alert-info" id="banner" data-testid="promo-banner">Big sale today! This banner closes 2 seconds after you click.</div><button class="btn btn-outline" type="button" id="close-banner">Close banner</button></div>
+<div class="pg-box"><h2>Count that grows</h2><button class="btn btn-outline" type="button" id="add-items">Add 5 items, one every half second</button><ul id="items" data-testid="item-list"></ul></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+document.getElementById('start-load').onclick = () => { const a = document.getElementById('report-area'); a.innerHTML = '<div class="spinner" role="progressbar" aria-label="Loading report"></div>';
+  setTimeout(() => (a.innerHTML = '<div class="alert alert-success" role="status" data-testid="report">Report ready: 42 tests passed, 0 failed</div>'), 3000); };
+setTimeout(() => { document.getElementById('enable-later').disabled = false; document.getElementById('enable-note').textContent = 'Now enabled'; }, 4000);
+document.getElementById('enable-later').onclick = () => QS.toast('Continued');
+document.getElementById('track').onclick = () => { const s = document.getElementById('status'); const steps = ['Packed', 'Shipped', 'Out for delivery', 'Delivered']; steps.forEach((t, i) => setTimeout(() => (s.textContent = t), (i + 1) * 1000)); };
+document.getElementById('close-banner').onclick = () => setTimeout(() => document.getElementById('banner').remove(), 2000);
+document.getElementById('add-items').onclick = () => { for (let i = 1; i <= 5; i++) setTimeout(() => { const li = document.createElement('li'); li.textContent = `Item ${document.querySelectorAll('#items li').length + 1}`; document.getElementById('items').appendChild(li); }, i * 500); };
+</script>
+</body>
+</html>

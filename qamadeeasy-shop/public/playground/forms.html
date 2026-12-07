@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form controls | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Form controls</nav>
+<h1>Form controls</h1>
+<p class="muted">Text boxes, checkboxes, radio buttons, a switch, a date, a slider, and read-only and disabled fields.</p>
+<form id="pf" class="pg-box" novalidate>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required></div>
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required></div>
+<div class="field"><label for="f-age">Age</label><input id="f-age" name="age" type="number" min="18" max="99"></div>
+<div class="field"><label for="f-date">Joining date</label><input id="f-date" name="date" type="date"></div>
+<div class="field"><label for="f-id">Employee ID</label><input id="f-id" name="employeeId" type="text" value="EMP-1024" readonly></div>
+<div class="field"><label for="f-code">Referral code</label><input id="f-code" name="code" type="text" value="Not available" disabled></div></div>
+<fieldset style="border:0;padding:0;margin:8px 0"><legend style="font-weight:700">Experience level</legend>
+<label class="row" style="gap:6px"><input type="radio" name="level" value="Fresher"> Fresher</label><label class="row" style="gap:6px"><input type="radio" name="level" value="Mid-level" checked> Mid-level</label><label class="row" style="gap:6px"><input type="radio" name="level" value="Senior"> Senior</label></fieldset>
+<fieldset style="border:0;padding:0;margin:8px 0"><legend style="font-weight:700">Tools you use</legend>
+<label class="row" style="gap:6px"><input type="checkbox" name="tools" value="Playwright"> Playwright</label><label class="row" style="gap:6px"><input type="checkbox" name="tools" value="Selenium"> Selenium</label><label class="row" style="gap:6px"><input type="checkbox" name="tools" value="Postman"> Postman</label></fieldset>
+<label class="row" style="gap:8px;margin:8px 0"><input type="checkbox" role="switch" id="f-notify" name="notify"> Notify me about new lessons</label>
+<div class="field" style="max-width:360px"><label for="f-hours">Hours of practice per week: <output id="hours-out">5</output></label><input id="f-hours" name="hours" type="range" min="0" max="20" value="5"></div>
+<div class="field"><label for="f-about">About you</label><textarea id="f-about" name="about" rows="3"></textarea></div>
+<button class="btn btn-primary" type="submit">Submit</button> <button class="btn btn-outline" type="reset">Reset</button>
+</form>
+<div class="pg-box"><h2>Submitted data</h2><pre id="submitted" data-testid="submitted-data">Nothing submitted yet</pre></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const f = document.getElementById('pf');
+document.getElementById('f-hours').oninput = (e) => (document.getElementById('hours-out').textContent = e.target.value);
+f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f);
+  document.getElementById('submitted').textContent = JSON.stringify({ name: d.get('name'), email: d.get('email'), age: d.get('age'), date: d.get('date'), employeeId: d.get('employeeId'), level: d.get('level'), tools: d.getAll('tools'), notify: d.get('notify') === 'on', hours: Number(d.get('hours')), about: d.get('about') }, null, 2); };
+</script>
+</body>
+</html>

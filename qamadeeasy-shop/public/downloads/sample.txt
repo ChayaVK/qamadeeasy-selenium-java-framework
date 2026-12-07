@@ -1,0 +1,2 @@
+QAMadeEasy Shop sample file.
+Use it to practise download tests.

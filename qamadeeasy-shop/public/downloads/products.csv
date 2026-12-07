@@ -1,0 +1,31 @@
+id,name,category,price
+1,Nova X1 Phone,Phones,24999
+2,Nova X1 Pro Phone,Phones,34999
+3,Zen Lite Phone,Phones,11999
+4,Pulse Fold Phone,Phones,89999
+5,Aero 5G Phone,Phones,17999
+6,Kite Mini Phone,Phones,9499
+7,Orbit Pro 14 Laptop,Laptops,72999
+8,Orbit Air 13 Laptop,Laptops,54999
+9,Lumo Studio 16 Laptop,Laptops,124999
+10,Zen Book 15 Laptop,Laptops,41999
+11,Kite Chromebook 11,Laptops,21999
+12,Pulse Buds Pro,Audio,6999
+13,Pulse Buds Lite,Audio,2499
+14,Aero Over-Ear Headphones,Audio,9999
+15,Lumo Soundbar 2.1,Audio,14999
+16,Zen Mini Speaker,Audio,1999
+17,Kite Party Speaker,Audio,7999
+18,Nova Watch 3,Wearables,12999
+19,Nova Watch 3 Sport,Wearables,14999
+20,Pulse Fit Band,Wearables,2999
+21,Aero Ring Tracker,Wearables,19999
+22,Lumo Kids Watch,Wearables,4999
+23,Zen 65W Fast Charger,Accessories,1999
+24,Kite USB-C Cable 2m,Accessories,499
+25,Orbit Laptop Sleeve 14,Accessories,1299
+26,Nova Power Bank 20000,Accessories,2999
+27,Aero Wireless Mouse,Accessories,1499
+28,Lumo Mechanical Keyboard,Accessories,4999
+29,Pulse Phone Case,Accessories,799
+30,Zen Webcam HD,Accessories,3499

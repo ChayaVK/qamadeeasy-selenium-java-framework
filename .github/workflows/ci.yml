@@ -1,0 +1,61 @@
+# Runs the smoke tests on every push and pull request to main.
+name: CI - smoke tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:            # adds a "Run workflow" button in the Actions tab
+
+# a newer push to the same branch cancels the older, now pointless, run
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 21 (with a Maven cache)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Node.js (to run the shop)
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Start the QAMadeEasy Shop
+        run: |
+          cd qamadeeasy-shop
+          nohup npm start > ../shop.log 2>&1 &
+          curl --silent --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/api/health
+
+      - name: Run the smoke tests (headless Chrome)
+        run: mvn -B clean test -Dsuite=suites/smoke.xml -Dheadless=true
+
+      - name: Add a test summary to the run page
+        if: always()
+        run: |
+          echo "### Smoke tests" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run" target/surefire-reports/*.txt | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || echo "- No results were produced" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the reports
+        if: always()                # also when tests fail: that's when you need them most
+        uses: actions/upload-artifact@v5
+        with:
+          name: smoke-reports
+          path: |
+            target/reports
+            target/surefire-reports
+            target/logs
+          retention-days: 14

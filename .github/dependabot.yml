@@ -1,0 +1,11 @@
+# Dependabot opens pull requests when a newer version of a library or an action is out.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies and storage | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Cookies and storage</nav>
+<h1>Cookies and storage</h1>
+<p class="muted">A cookie banner, and buttons that set cookies, local storage and session storage, so you can read and change them in tests.</p>
+<div class="alert alert-info hidden" id="cookie-banner" role="region" aria-label="Cookie consent" data-testid="cookie-banner">We use cookies to remember your choices. <button class="btn btn-primary btn-sm" type="button" id="accept">Accept</button> <button class="btn btn-outline btn-sm" type="button" id="reject">Reject</button></div>
+<div class="pg-box"><div class="row"><button class="btn btn-outline" type="button" id="set-cookie">Set theme cookie</button><button class="btn btn-outline" type="button" id="set-local">Save to local storage</button><button class="btn btn-outline" type="button" id="set-session">Save to session storage</button><button class="btn btn-danger" type="button" id="clear-all">Clear all</button></div></div>
+<div class="pg-box"><h2>What the page sees</h2><pre id="store-view" data-testid="storage-view"></pre></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+function view() { document.getElementById('store-view').textContent = JSON.stringify({ cookies: document.cookie || '(none)', localStorage: { ...localStorage }, sessionStorage: { ...sessionStorage } }, null, 2); }
+if (!document.cookie.includes('consent=')) document.getElementById('cookie-banner').classList.remove('hidden');
+const consent = (v) => { document.cookie = `consent=${v}; path=/; max-age=31536000`; document.getElementById('cookie-banner').classList.add('hidden'); view(); };
+document.getElementById('accept').onclick = () => consent('accepted'); document.getElementById('reject').onclick = () => consent('rejected');
+document.getElementById('set-cookie').onclick = () => { document.cookie = 'theme=dark; path=/'; view(); };
+document.getElementById('set-local').onclick = () => { localStorage.setItem('recentSearch', 'nova phone'); view(); };
+document.getElementById('set-session').onclick = () => { sessionStorage.setItem('step', 'payment'); view(); };
+document.getElementById('clear-all').onclick = () => { for (const c of ['theme', 'consent']) document.cookie = `${c}=; path=/; max-age=0`; localStorage.removeItem('recentSearch'); sessionStorage.clear(); view(); };
+view();
+</script>
+</body>
+</html>

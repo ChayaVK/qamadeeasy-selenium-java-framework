@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse actions | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Mouse actions</nav>
+<h1>Mouse actions</h1>
+<p class="muted">Double click, right click, click at a position, and a button far down the page.</p>
+<div class="pg-box"><h2>Double click</h2><button class="btn btn-outline" type="button" id="dbl">Double click to edit</button> <span class="out" id="dbl-out" data-testid="dbl-result">waiting</span></div>
+<div class="pg-box"><h2>Right click</h2><div id="ctx-area" data-testid="context-area" style="background:#eef1f7;border-radius:10px;padding:30px;text-align:center">Right click in this box</div>
+<ul id="ctx-menu" role="menu" class="hidden" style="position:fixed;background:#fff;border:1px solid var(--line);border-radius:10px;list-style:none;padding:6px;margin:0;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:20"><li role="menuitem" style="padding:6px 10px;cursor:pointer">Copy</li><li role="menuitem" style="padding:6px 10px;cursor:pointer">Rename</li><li role="menuitem" style="padding:6px 10px;cursor:pointer">Delete</li></ul>
+<p>Menu choice: <span class="out" id="ctx-out" data-testid="context-choice">none</span></p></div>
+<div class="pg-box"><h2>Click position</h2><canvas id="pad" width="400" height="160" style="background:#eef1f7;border-radius:10px;max-width:100%" aria-label="Click pad"></canvas><p>Clicked at: <span class="out" id="pos" data-testid="click-position">none</span></p></div>
+<div style="height:1200px" aria-hidden="true"></div>
+<div class="pg-box"><h2>Far down the page</h2><button class="btn btn-gold" type="button" id="far">I was below the fold</button> <span class="out" id="far-out" data-testid="far-result">not clicked</span></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+document.getElementById('dbl').ondblclick = () => (document.getElementById('dbl-out').textContent = 'Edit mode on');
+const menu = document.getElementById('ctx-menu');
+document.getElementById('ctx-area').oncontextmenu = (e) => { e.preventDefault(); menu.style.left = e.clientX + 'px'; menu.style.top = e.clientY + 'px'; menu.classList.remove('hidden'); };
+menu.onclick = (e) => { const li = e.target.closest('li'); if (li) { document.getElementById('ctx-out').textContent = li.textContent; menu.classList.add('hidden'); } };
+document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.classList.add('hidden'); });
+const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+pad.onclick = (e) => { const r = pad.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) * pad.width / r.width), y = Math.round((e.clientY - r.top) * pad.height / r.height);
+  ctx.fillStyle = '#16223e'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); document.getElementById('pos').textContent = `x=${x}, y=${y}`; };
+document.getElementById('far').onclick = () => (document.getElementById('far-out').textContent = 'clicked');
+</script>
+</body>
+</html>

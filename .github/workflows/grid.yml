@@ -1,0 +1,36 @@
+# Runs the cross-browser suite on a Selenium Grid in Docker, exactly like docker-compose.yml on a laptop.
+name: Selenium Grid in Docker
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * 6'        # every Saturday at 21:00 UTC
+
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Start the shop, the Grid and the tests
+        run: docker compose up --build --abort-on-container-exit --exit-code-from tests
+
+      - name: Show the Grid and shop logs if something failed
+        if: failure()
+        run: docker compose logs selenium-hub shop --tail 100
+
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: grid-reports
+          path: |
+            target/reports
+            target/surefire-reports
+          retention-days: 14
+
+      - name: Stop everything
+        if: always()
+        run: docker compose down

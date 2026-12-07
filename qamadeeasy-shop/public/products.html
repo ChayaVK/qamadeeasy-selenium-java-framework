@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="products">
+<div id="site-header"></div>
+<main>
+<h1>Products</h1>
+<div class="filters">
+  <aside class="card" aria-label="Filters">
+    <form id="filters">
+      <fieldset style="border:0;padding:0;margin:0 0 14px">
+        <legend style="font-weight:700;margin-bottom:6px">Category</legend>
+        <div id="category-options"></div>
+      </fieldset>
+      <div class="field"><label for="min-price">Min price</label><input id="min-price" name="minPrice" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label for="max-price">Max price</label><input id="max-price" name="maxPrice" type="number" min="0" placeholder="Any"></div>
+      <label class="row" style="gap:6px;margin-bottom:14px"><input type="checkbox" id="in-stock" name="inStock"> In stock only</label>
+      <div class="row"><button class="btn btn-primary btn-sm" type="submit">Apply filters</button><button class="btn btn-outline btn-sm" type="button" id="clear-filters">Clear</button></div>
+    </form>
+  </aside>
+  <section aria-label="Results">
+    <div class="row" style="margin-bottom:14px">
+      <p class="muted" data-testid="result-count" id="result-count" style="margin:0"></p>
+      <div class="spacer"></div>
+      <label for="sort" style="font-weight:600">Sort by</label>
+      <select id="sort" style="width:auto">
+        <option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>
+        <option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="rating">Customer rating</option>
+      </select>
+    </div>
+    <div id="results" class="grid grid-3" data-testid="product-list"></div>
+    <nav class="pager" aria-label="Pages" id="pager"></nav>
+  </section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+function productCard(p) {
+  const left = p.stock === 0 ? '<span class="badge badge-red">Out of stock</span>' : p.stock <= 5 ? `<span class="badge badge-gold">Only ${p.stock} left</span>` : '<span class="badge badge-green">In stock</span>';
+  return `<article class="product-card" data-testid="product-card" data-product-id="${p.id}">
+    <a href="/products/${p.id}" tabindex="-1"><img src="${p.image}" alt="${QS.esc(p.name)}" width="400" height="300"></a>
+    <div class="body">
+      <span class="muted small">${QS.esc(p.brand)} · ${QS.esc(p.category)}</span>
+      <h3><a href="/products/${p.id}" data-testid="product-name">${QS.esc(p.name)}</a></h3>
+      <span class="rating" aria-label="Rated ${p.rating} out of 5">★ ${p.rating} <span class="muted">(${p.reviews.toLocaleString('en-IN')})</span></span>
+      <div><span class="price" data-testid="product-price">${QS.money(p.price)}</span>${p.mrp > p.price ? `<span class="mrp">${QS.money(p.mrp)}</span>` : ''}</div>
+      <div>${left}</div>
+      <div class="spacer"></div>
+      <button class="btn btn-primary add-to-cart" type="button" data-id="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>${p.stock === 0 ? 'Out of stock' : 'Add to cart'}</button>
+    </div>
+  </article>`;
+}
+async function addToCart(id, qty, btn) {
+  const u = await QS.me();
+  if (!u) { location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search); return; }
+  if (btn) btn.disabled = true;
+  const r = await QS.api('/api/cart/items', { method: 'POST', body: { productId: id, qty: qty || 1 } });
+  if (btn) btn.disabled = false;
+  if (r.ok) { QS.toast('Added to cart'); QS.refreshCartCount(); } else QS.toast(r.data.message, 'error');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.add-to-cart'); if (b) addToCart(Number(b.dataset.id), 1, b); });
+
+const state = Object.fromEntries(new URLSearchParams(location.search));
+const form = document.getElementById('filters');
+async function load() {
+  const qs = new URLSearchParams();
+  for (const k of ['search', 'category', 'minPrice', 'maxPrice', 'inStock', 'sort', 'page']) if (state[k]) qs.set(k, state[k]);
+  history.replaceState(null, '', '/products' + (qs.toString() ? '?' + qs : ''));
+  const box = document.getElementById('results');
+  box.innerHTML = '<div class="spinner" role="progressbar" aria-label="Loading products"></div>';
+  const r = await QS.api('/api/products?' + qs);
+  if (!r.ok) { box.innerHTML = `<div class="alert alert-error" role="alert">${QS.esc(r.data.message)}</div>`; return; }
+  const d = r.data;
+  const from = d.total ? (d.page - 1) * d.limit + 1 : 0, to = Math.min(d.page * d.limit, d.total);
+  document.getElementById('result-count').textContent = d.total ? `Showing ${from}–${to} of ${d.total} products` + (state.search ? ` for "${state.search}"` : '') : '';
+  box.innerHTML = d.items.length ? d.items.map(productCard).join('') : `<div class="card" data-testid="no-results"><h3>No products found</h3><p class="muted">Try another search or clear the filters.</p></div>`;
+  const pager = document.getElementById('pager'); pager.innerHTML = '';
+  if (d.pages > 1) {
+    const btn = (label, page, opts = {}) => `<button class="btn btn-outline btn-sm" type="button" data-page="${page}" ${opts.disabled ? 'disabled' : ''} ${opts.current ? 'aria-current="page"' : ''} ${opts.aria ? `aria-label="${opts.aria}"` : ''}>${label}</button>`;
+    pager.innerHTML = btn('Previous', d.page - 1, { disabled: d.page === 1, aria: 'Previous page' }) +
+      Array.from({ length: d.pages }, (_, i) => btn(i + 1, i + 1, { current: i + 1 === d.page, aria: `Page ${i + 1}` })).join('') +
+      btn('Next', d.page + 1, { disabled: d.page === d.pages, aria: 'Next page' });
+  }
+}
+document.getElementById('pager').addEventListener('click', (e) => { const b = e.target.closest('button[data-page]'); if (b && !b.disabled) { state.page = b.dataset.page; load(); window.scrollTo(0, 0); } });
+document.getElementById('sort').addEventListener('change', (e) => { state.sort = e.target.value; delete state.page; load(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); const f = new FormData(form);
+  state.category = f.get('category') || ''; state.minPrice = f.get('minPrice') || ''; state.maxPrice = f.get('maxPrice') || ''; state.inStock = f.get('inStock') ? 'true' : ''; delete state.page; load();
+});
+form.addEventListener('change', (e) => { if (e.target.name === 'category') form.requestSubmit(); });
+document.getElementById('clear-filters').addEventListener('click', () => { for (const k of ['category', 'minPrice', 'maxPrice', 'inStock', 'page', 'search']) delete state[k]; form.reset(); form.querySelector('[value=""]').checked = true; load(); });
+(async () => {
+  const cats = (await QS.api('/api/categories')).data;
+  document.getElementById('category-options').innerHTML = [['', 'All'], ...cats.map((c) => [c, c])].map(([v, t]) =>
+    `<label class="row" style="gap:6px"><input type="radio" name="category" value="${v}" ${(state.category || '') === v ? 'checked' : ''}> ${t}</label>`).join('');
+  document.getElementById('min-price').value = state.minPrice || ''; document.getElementById('max-price').value = state.maxPrice || '';
+  document.getElementById('in-stock').checked = state.inStock === 'true'; document.getElementById('sort').value = state.sort || 'featured';
+  load();
+})();
+</script>
+</body>
+</html>
