@@ -12,12 +12,12 @@ services:
       retries: 20
 
   selenium-hub:                           # the Grid: receives tests, sends them to a free browser
-    image: selenium/hub:4.38.0
+    image: selenium/hub:4.52.0
     ports:
       - "4444:4444"                       # open http://localhost:4444 to see the Grid
 
   chrome:
-    image: selenium/node-chrome:4.38.0
+    image: selenium/node-chrome:4.52.0
     shm_size: 2gb
     depends_on: [selenium-hub]
     environment:
@@ -25,7 +25,7 @@ services:
       - SE_NODE_MAX_SESSIONS=2
 
   firefox:
-    image: selenium/node-firefox:4.38.0
+    image: selenium/node-firefox:4.52.0
     shm_size: 2gb
     depends_on: [selenium-hub]
     environment:
@@ -33,7 +33,7 @@ services:
       - SE_NODE_MAX_SESSIONS=2
 
   edge:
-    image: selenium/node-edge:4.38.0
+    image: selenium/node-edge:4.52.0
     shm_size: 2gb
     depends_on: [selenium-hub]
     environment:

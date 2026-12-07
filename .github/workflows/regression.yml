@@ -44,6 +44,10 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Let Edge use its sandbox on Ubuntu runners
+        if: matrix.browser == 'edge'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Start the QAMadeEasy Shop
         run: |
           cd qamadeeasy-shop
