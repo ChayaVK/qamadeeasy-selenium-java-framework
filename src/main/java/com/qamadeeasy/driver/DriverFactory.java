@@ -45,8 +45,10 @@ public final class DriverFactory {
 
         WebDriver driver = remote ? remoteDriver(options) : localDriver(browser, options);
 
-        driver.manage().window().setSize(new Dimension(
-                ConfigReader.getInt("windowWidth"), ConfigReader.getInt("windowHeight")));
+        if (!headless) {
+            // headless browsers get their size from a start-up argument (see the options methods)
+            driver.manage().window().setSize(new Dimension(width(), height()));
+        }
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getInt("pageLoadTimeout")));
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);       // we use explicit waits only
 
@@ -82,7 +84,7 @@ public final class DriverFactory {
     // #region options
     private static ChromeOptions chromeOptions(boolean headless) {
         ChromeOptions options = new ChromeOptions();
-        if (headless) options.addArguments("--headless=new");
+        if (headless) options.addArguments("--headless=new", "--window-size=" + width() + "," + height());
         options.addArguments("--disable-notifications", "--disable-search-engine-choice-screen");
         options.setExperimentalOption("prefs", Map.of(
                 "download.default_directory", downloadsFolder(),
@@ -95,7 +97,7 @@ public final class DriverFactory {
 
     private static FirefoxOptions firefoxOptions(boolean headless) {
         FirefoxOptions options = new FirefoxOptions();
-        if (headless) options.addArguments("-headless");
+        if (headless) options.addArguments("-headless", "--width=" + width(), "--height=" + height());
         options.addPreference("browser.download.folderList", 2);
         options.addPreference("browser.download.dir", downloadsFolder());
         options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf,text/csv");
@@ -105,7 +107,7 @@ public final class DriverFactory {
 
     private static EdgeOptions edgeOptions(boolean headless) {
         EdgeOptions options = new EdgeOptions();
-        if (headless) options.addArguments("--headless=new");
+        if (headless) options.addArguments("--headless=new", "--window-size=" + width() + "," + height());
         options.addArguments("--disable-notifications");
         options.setExperimentalOption("prefs", Map.of(
                 "download.default_directory", downloadsFolder(),
@@ -113,6 +115,14 @@ public final class DriverFactory {
         return options;
     }
     // #endregion
+
+    private static int width() {
+        return ConfigReader.getInt("windowWidth");
+    }
+
+    private static int height() {
+        return ConfigReader.getInt("windowHeight");
+    }
 
     private static String downloadsFolder() {
         try {
