@@ -11,6 +11,11 @@ on:
     branches: [ main ]
   workflow_dispatch:            # adds a "Run workflow" button in the Actions tab
 
+# a newer push to the same branch cancels the older, now pointless, run
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -40,6 +45,12 @@ jobs:
 
       - name: Run the smoke tests (headless Chrome)
         run: set -o pipefail; mvn -B clean test -Dsuite=suites/smoke.xml -Dheadless=true 2>&1 | tee mvn.log
+
+      - name: Add a test summary to the run page
+        if: always()
+        run: |
+          echo "### Smoke tests" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run" target/surefire-reports/*.txt | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || echo "- No results were produced" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the reports
         if: always()                # also when tests fail: that's when you need them most

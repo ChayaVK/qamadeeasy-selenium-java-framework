@@ -66,6 +66,12 @@ jobs:
           -Dbrowser=${{ matrix.browser }}
           -Dheadless=true 2>&1 | tee mvn.log
 
+      - name: Add a test summary to the run page
+        if: always()
+        run: |
+          echo "### Regression in ${{ matrix.browser }}" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run" target/surefire-reports/*.txt | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || echo "- No results were produced" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build the Allure report
         if: always()
         run: npx --yes allure-commandline@2.34.0 generate target/allure-results -o target/allure-report --clean
