@@ -28,7 +28,7 @@ public final class JsonDataReader {
             throw new FrameworkException("No user '" + key + "' in " + FrameworkConstants.USERS_JSON
                     + ". Known users: " + users.keySet());
         }
-        // a real password should come from a secret: e.g. ADMIN_PASSWORD overrides "admin"
+        // a production password should come from a secret: e.g. ADMIN_PASSWORD overrides "admin"
         String secret = System.getenv(key.toUpperCase() + "_PASSWORD");
         return secret == null || secret.isBlank() ? user
                 : new User(user.name(), user.email(), secret, user.role());
