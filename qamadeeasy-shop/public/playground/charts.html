@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas and SVG charts | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Canvas and SVG charts</nav>
+<h1>Canvas and SVG charts</h1>
+<p class="muted">A bar chart drawn as SVG, which you can read with locators, and a canvas chart, which you can only test with screenshots.</p>
+<div class="pg-box"><h2>Sales by category (SVG)</h2><svg id="svg-chart" viewBox="0 0 520 240" width="520" style="max-width:100%" role="img" aria-label="Sales by category"></svg></div>
+<div class="pg-box"><h2>Weekly orders (canvas)</h2><canvas id="canvas-chart" width="520" height="220" style="max-width:100%" aria-label="Weekly orders chart"></canvas></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const data = [['Phones', 42], ['Laptops', 28], ['Audio', 35], ['Wearables', 19], ['Accessories', 50]];
+document.getElementById('svg-chart').innerHTML = data.map(([k, v], i) => `<g data-testid="bar" data-label="${k}" data-value="${v}"><rect x="${30 + i * 98}" y="${200 - v * 3.4}" width="60" height="${v * 3.4}" rx="6" fill="#16223e"><title>${k}: ${v}</title></rect>
+  <text x="${60 + i * 98}" y="${194 - v * 3.4}" text-anchor="middle" font-size="13" font-weight="700">${v}</text><text x="${60 + i * 98}" y="222" text-anchor="middle" font-size="12">${k}</text></g>`).join('');
+const c = document.getElementById('canvas-chart').getContext('2d'); const pts = [12, 18, 15, 25, 22, 30, 28];
+c.strokeStyle = '#c99a2e'; c.lineWidth = 3; c.beginPath(); pts.forEach((v, i) => (i ? c.lineTo(40 + i * 75, 200 - v * 5) : c.moveTo(40, 200 - v * 5))); c.stroke();
+c.fillStyle = '#16223e'; pts.forEach((v, i) => { c.beginPath(); c.arc(40 + i * 75, 200 - v * 5, 5, 0, 7); c.fill(); });
+</script>
+</body>
+</html>

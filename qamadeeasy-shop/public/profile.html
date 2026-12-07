@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My profile | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="profile">
+<div id="site-header"></div>
+<main>
+<h1>My profile</h1>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+  <form class="card hidden" id="profile-form" novalidate style="grid-column:span 2">
+    <div class="field"><label for="email">Email</label><input id="email" type="email" readonly></div>
+    <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text"><span class="error" data-error-for="name"></span></div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="10"><span class="error" data-error-for="phone"></span></div>
+    <div class="field"><label for="line1">Address</label><input id="line1" name="line1" type="text"></div>
+    <div class="row" style="align-items:start">
+      <div class="field" style="flex:1"><label for="city">City</label><input id="city" name="city" type="text"></div>
+      <div class="field" style="flex:1"><label for="pincode">PIN code</label><input id="pincode" name="pincode" type="text" maxlength="6"><span class="error" data-error-for="pincode"></span></div>
+    </div>
+    <button class="btn btn-primary" type="submit">Save changes</button>
+  </form>
+  <div class="card">
+    <h2 style="margin-top:0">Profile picture</h2>
+    <img id="avatar" alt="Profile picture" src="/images/avatar-placeholder.svg" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:1px solid var(--line)">
+    <form id="avatar-form" style="margin-top:12px">
+      <div class="field"><label for="avatar-input">Choose a picture (PNG or JPG, up to 2 MB)</label><input id="avatar-input" name="avatar" type="file" accept="image/png,image/jpeg"></div>
+      <button class="btn btn-outline" type="submit">Upload picture</button>
+      <p class="error-text" role="alert" id="avatar-error"></p>
+    </form>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+(async () => {
+  const u = await QS.requireLogin(); if (!u) return;
+  const form = document.getElementById('profile-form');
+  const fill = (p) => { document.getElementById('email').value = p.email; form.name.value = p.name; form.phone.value = p.phone; form.line1.value = p.address.line1; form.city.value = p.address.city; form.pincode.value = p.address.pincode;
+    if (p.avatarUrl) document.getElementById('avatar').src = p.avatarUrl; };
+  fill(u); form.classList.remove('hidden');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const r = await QS.api('/api/profile', { method: 'PATCH', body: { name: form.name.value, phone: form.phone.value, address: { line1: form.line1.value, city: form.city.value, pincode: form.pincode.value } } });
+    QS.showErrors(form, r.ok ? {} : r.data.errors); if (r.ok) { QS.toast('Profile saved'); fill(r.data); } else QS.toast(r.data.message, 'error');
+  });
+  document.getElementById('avatar-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const err = document.getElementById('avatar-error'); err.textContent = '';
+    const file = document.getElementById('avatar-input').files[0]; if (!file) { err.textContent = 'Choose a picture first'; return; }
+    const fd = new FormData(); fd.append('avatar', file);
+    const r = await QS.api('/api/profile/avatar', { method: 'POST', body: fd });
+    if (r.ok) { document.getElementById('avatar').src = r.data.avatarUrl; QS.toast('Picture uploaded'); } else err.textContent = r.data.message;
+  });
+})();
+</script>
+</body>
+</html>

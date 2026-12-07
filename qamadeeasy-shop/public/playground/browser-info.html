@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser info | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Browser info</nav>
+<h1>Browser info</h1>
+<p class="muted">Shows the language, time zone, screen size, device type, color scheme and location your browser reports. Change them with browser emulation.</p>
+<div class="pg-box"><table aria-label="Browser info" data-testid="browser-info"><tbody>
+<tr><th scope="row">Language</th><td id="i-lang"></td></tr><tr><th scope="row">Time zone</th><td id="i-tz"></td></tr>
+<tr><th scope="row">Local time</th><td id="i-time"></td></tr><tr><th scope="row">Price format</th><td id="i-price"></td></tr>
+<tr><th scope="row">Window size</th><td id="i-size"></td></tr><tr><th scope="row">Touch screen</th><td id="i-touch"></td></tr>
+<tr><th scope="row">Color scheme</th><td id="i-scheme"></td></tr><tr><th scope="row">Online</th><td id="i-online"></td></tr>
+<tr><th scope="row">User agent</th><td id="i-ua" style="word-break:break-all"></td></tr>
+<tr><th scope="row">Location</th><td><button class="btn btn-outline btn-sm" type="button" id="geo">Find my location</button> <span id="i-geo" data-testid="location"></span></td></tr></tbody></table></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const set = (id, v) => (document.getElementById(id).textContent = v);
+function fill() {
+  set('i-lang', navigator.language); set('i-tz', Intl.DateTimeFormat().resolvedOptions().timeZone);
+  set('i-time', new Date().toLocaleString(navigator.language)); set('i-price', new Intl.NumberFormat(navigator.language, { style: 'currency', currency: 'INR' }).format(24999));
+  set('i-size', `${innerWidth} × ${innerHeight}`); set('i-touch', navigator.maxTouchPoints > 0 ? 'Yes' : 'No');
+  set('i-scheme', matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light'); set('i-online', navigator.onLine ? 'Yes' : 'No'); set('i-ua', navigator.userAgent);
+}
+fill(); addEventListener('resize', fill); addEventListener('online', fill); addEventListener('offline', fill);
+document.getElementById('geo').onclick = () => { set('i-geo', 'Asking…');
+  navigator.geolocation.getCurrentPosition((p) => set('i-geo', `${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`), (e) => set('i-geo', 'Location blocked: ' + e.message)); };
+</script>
+</body>
+</html>

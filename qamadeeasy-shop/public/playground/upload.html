@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File upload | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / File upload</nav>
+<h1>File upload</h1>
+<p class="muted">Upload one file, several files, or use a styled drop area with a hidden file input.</p>
+<div class="pg-box"><h2>Single file</h2><form id="single" class="row"><label for="file-single">Resume</label><input id="file-single" name="resume" type="file" accept=".pdf,.txt,.docx"><button class="btn btn-primary btn-sm" type="submit">Upload</button></form></div>
+<div class="pg-box"><h2>Several files</h2><form id="multi" class="row"><label for="file-multi">Photos</label><input id="file-multi" name="photos" type="file" multiple><button class="btn btn-primary btn-sm" type="submit">Upload all</button></form></div>
+<div class="pg-box"><h2>Drop area</h2><div id="drop" data-testid="drop-area" style="border:2px dashed #9aa6bd;border-radius:12px;padding:28px;text-align:center;cursor:pointer">Drop files here, or <button class="btn btn-outline btn-sm" type="button" id="browse">browse</button><input id="file-hidden" type="file" multiple hidden></div></div>
+<div class="pg-box"><h2>Uploaded</h2><ul id="uploaded" data-testid="uploaded-files"></ul><p class="error-text" role="alert" id="upload-error"></p></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+async function send(files, field) {
+  document.getElementById('upload-error').textContent = '';
+  if (!files.length) { document.getElementById('upload-error').textContent = 'Choose a file first'; return; }
+  const fd = new FormData(); for (const f of files) fd.append(field, f);
+  const r = await QS.api('/api/upload', { method: 'POST', body: fd });
+  if (!r.ok) { document.getElementById('upload-error').textContent = r.data.message; return; }
+  document.getElementById('uploaded').innerHTML += r.data.uploaded.map((f) => `<li data-testid="uploaded-file">${QS.esc(f.name)} (${f.size} bytes)</li>`).join('');
+}
+document.getElementById('single').onsubmit = (e) => { e.preventDefault(); send(document.getElementById('file-single').files, 'resume'); };
+document.getElementById('multi').onsubmit = (e) => { e.preventDefault(); send(document.getElementById('file-multi').files, 'photos'); };
+const hidden = document.getElementById('file-hidden');
+document.getElementById('browse').onclick = () => hidden.click();
+hidden.onchange = () => send(hidden.files, 'dropped');
+const drop = document.getElementById('drop');
+drop.addEventListener('dragover', (e) => e.preventDefault());
+drop.addEventListener('drop', (e) => { e.preventDefault(); send(e.dataTransfer.files, 'dropped'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadow DOM | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Shadow DOM</nav>
+<h1>Shadow DOM</h1>
+<p class="muted">A coupon widget built with a web component. Its inputs live inside an open shadow root.</p>
+<div class="pg-box"><coupon-box></coupon-box></div>
+<div class="pg-box"><h2>Closed shadow root (for comparison)</h2><p class="muted">Automation tools cannot see inside a closed shadow root.</p><secret-box></secret-box></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+class CouponBox extends HTMLElement {
+  constructor() { super(); const s = this.attachShadow({ mode: 'open' });
+    s.innerHTML = `<style>input{padding:8px;border:1px solid #ccd;border-radius:8px}button{padding:8px 14px;border:0;border-radius:8px;background:#16223e;color:#fff;cursor:pointer}p{font-family:sans-serif}</style>
+    <label for="code">Coupon code</label> <input id="code" placeholder="Enter coupon"> <button type="button">Apply coupon</button><p data-testid="coupon-message" role="status"></p>`;
+    s.querySelector('button').onclick = () => { const v = s.querySelector('input').value.trim().toUpperCase(); s.querySelector('p').textContent = v === 'QA10' ? 'Coupon QA10 applied: 10% off' : 'Invalid coupon'; }; } }
+customElements.define('coupon-box', CouponBox);
+class SecretBox extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'closed' }).innerHTML = '<button type="button">Hidden button</button>'; } }
+customElements.define('secret-box', SecretBox);
+</script>
+</body>
+</html>

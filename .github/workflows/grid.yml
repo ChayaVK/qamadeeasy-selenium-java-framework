@@ -1,0 +1,56 @@
+# Runs the cross-browser suite on a Selenium Grid in Docker, exactly like docker-compose.yml on a laptop.
+name: Selenium Grid in Docker
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [ verify ]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 21 * * 6'        # every Saturday at 21:00 UTC
+
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Start the shop, the Grid and the tests
+        run: |
+          curl -s 'https://hub.docker.com/v2/repositories/selenium/hub/tags?page_size=40' | jq -r '.results[].name' > /tmp/tags.txt || true
+          set -o pipefail; docker compose up --build --abort-on-container-exit --exit-code-from tests 2>&1 | tee mvn.log
+
+      - name: Show the Grid and shop logs if something failed
+        if: failure()
+        run: docker compose logs selenium-hub shop --tail 100
+
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: grid-reports
+          path: |
+            target/reports
+            target/surefire-reports
+          retention-days: 14
+
+      - name: Stop everything
+        if: always()
+        run: docker compose down
+
+      - name: Publish results (verification only)
+        if: always()
+        run: |
+          mkdir -p /tmp/res
+          cp mvn.log /tmp/res/ 2>/dev/null || true
+          cp target/surefire-reports/*.txt /tmp/res/ 2>/dev/null || true
+          cp target/logs/test-run.log /tmp/res/ 2>/dev/null || true
+          cp /tmp/tags.txt /tmp/res/ 2>/dev/null || true
+          ls target/reports target/allure-report > /tmp/res/files.txt 2>&1 || true
+          cd /tmp/res && git init -q && git checkout -q -b r && git add -A
+          git -c user.email=ci@example.com -c user.name=ci commit -qm "results ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/results/${{ github.workflow == 'CI - smoke tests' && 'smoke' || github.job }}-${{ matrix.browser || 'all' }}

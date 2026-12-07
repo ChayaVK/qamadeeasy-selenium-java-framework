@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag and drop | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Drag and drop</nav>
+<h1>Drag and drop</h1>
+<p class="muted">Move task cards between columns, and reorder a list.</p>
+<style>.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.col{background:#eef1f7;border-radius:12px;padding:10px;min-height:220px}.col h3{margin:4px 6px 10px}
+.task{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:grab}.col.over{outline:2px dashed var(--gold-d)}
+.sort-list{list-style:none;padding:0;max-width:360px}.sort-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:6px;cursor:grab}</style>
+<div class="pg-box"><h2>Task board</h2><div class="board">
+<section class="col" data-testid="column-todo" aria-label="To do"><h3>To do</h3><div class="task" draggable="true" id="task-1">Write login tests</div><div class="task" draggable="true" id="task-2">Test the cart</div><div class="task" draggable="true" id="task-3">Check the invoice PDF</div></section>
+<section class="col" data-testid="column-doing" aria-label="In progress"><h3>In progress</h3></section>
+<section class="col" data-testid="column-done" aria-label="Done"><h3>Done</h3></section></div>
+<p>Last move: <span class="out" id="last-move" data-testid="last-move">None</span></p></div>
+<div class="pg-box"><h2>Reorder priorities</h2><ol class="sort-list" id="sort-list" data-testid="sort-list"><li draggable="true">Smoke tests</li><li draggable="true">Login tests</li><li draggable="true">Checkout tests</li><li draggable="true">API tests</li></ol></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+let dragged = null;
+document.querySelectorAll('.task').forEach((t) => t.addEventListener('dragstart', (e) => { dragged = t; e.dataTransfer.setData('text/plain', t.id); }));
+document.querySelectorAll('.col').forEach((c) => {
+  c.addEventListener('dragover', (e) => { e.preventDefault(); c.classList.add('over'); });
+  c.addEventListener('dragleave', () => c.classList.remove('over'));
+  c.addEventListener('drop', (e) => { e.preventDefault(); c.classList.remove('over'); const t = document.getElementById(e.dataTransfer.getData('text/plain')) || dragged; if (t) { c.appendChild(t); document.getElementById('last-move').textContent = `${t.textContent} → ${c.getAttribute('aria-label')}`; } });
+});
+let item = null; const list = document.getElementById('sort-list');
+list.addEventListener('dragstart', (e) => { item = e.target; e.dataTransfer.setData('text/plain', 'x'); });
+list.addEventListener('dragover', (e) => { e.preventDefault(); const over = e.target.closest('li'); if (!over || over === item) return;
+  const r = over.getBoundingClientRect(); list.insertBefore(item, e.clientY < r.top + r.height / 2 ? over : over.nextSibling); });
+list.addEventListener('drop', (e) => e.preventDefault());
+</script>
+</body>
+</html>

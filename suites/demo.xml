@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Demo: one passing and one failing test, to look at the reports. -->
+<suite name="Report demo">
+    <listeners>
+        <listener class-name="com.qamadeeasy.listeners.TestListener"/>
+        <listener class-name="com.qamadeeasy.listeners.AnnotationTransformer"/>
+    </listeners>
+    <test name="Report demo">
+        <classes>
+            <class name="com.qamadeeasy.tests.demo.ReportDemoTests"/>
+            <class name="com.qamadeeasy.tests.ProductTests">
+                <methods><include name="productDetails"/></methods>
+            </class>
+        </classes>
+    </test>
+</suite>

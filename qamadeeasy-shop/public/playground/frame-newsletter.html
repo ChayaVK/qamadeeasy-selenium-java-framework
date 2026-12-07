@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/css/style.css"><style>body{min-height:0;background:#fff;padding:14px}</style></head><body>
+<h3>Join the newsletter</h3>
+<form id="f" class="row"><label for="nl-email">Email</label><input id="nl-email" type="email" placeholder="you@example.com" style="max-width:260px"><button class="btn btn-primary btn-sm" type="submit">Subscribe</button></form>
+<p id="msg" role="status" data-testid="newsletter-message"></p>
+<script>document.getElementById('f').onsubmit=(e)=>{e.preventDefault();const v=document.getElementById('nl-email').value.trim();document.getElementById('msg').textContent=v?`Subscribed: ${v}`:'Please enter your email';};</script></body></html>

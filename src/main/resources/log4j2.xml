@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- to the console, short -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level [%t] %c{1} - %msg%n"/>
+        </Console>
+        <!-- to a file, one per run -->
+        <File name="RunLog" fileName="target/logs/test-run.log" append="false">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c{1} - %msg%n"/>
+        </File>
+    </Appenders>
+    <Loggers>
+        <!-- Selenium and other libraries: only warnings -->
+        <Logger name="org.openqa" level="warn"/>
+        <Logger name="io.restassured" level="warn"/>
+        <Logger name="org.apache" level="warn"/>
+        <!-- our own code: everything from INFO up -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RunLog"/>
+        </Root>
+    </Loggers>
+</Configuration>

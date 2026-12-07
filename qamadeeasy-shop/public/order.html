@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order details | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="orders">
+<div id="site-header"></div>
+<main>
+<div id="order"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+<dialog id="cancel-dialog" aria-labelledby="cancel-title">
+  <h2 id="cancel-title" style="margin-top:0">Cancel this order?</h2>
+  <p>The items go back into stock. You cannot undo this.</p>
+  <div class="row" style="justify-content:flex-end"><button class="btn btn-outline" type="button" id="keep-order">Keep order</button><button class="btn btn-danger" type="button" id="confirm-cancel">Yes, cancel order</button></div>
+</dialog>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const statusBadge = (s) => `<span class="badge ${s === 'Placed' ? 'badge-blue' : 'badge-red'}" data-testid="order-status">${s}</span>`;
+(async () => {
+  if (!(await QS.requireLogin())) return;
+  const id = Number(location.pathname.split('/')[2]); const box = document.getElementById('order');
+  async function render() {
+    const r = await QS.api('/api/orders/' + id);
+    if (!r.ok) { box.innerHTML = `<div class="card"><h1>Order not found</h1><p>${QS.esc(r.data.message)}</p><a href="/orders">Back to my orders</a></div>`; return; }
+    const o = r.data; document.title = `Order #${o.id} | QAMadeEasy Shop`;
+    const placed = new URLSearchParams(location.search).get('placed');
+    box.innerHTML = `${placed ? `<div class="alert alert-success" role="status" data-testid="order-success">Thank you! Your order #${o.id} has been placed.</div>` : ''}
+    <div class="row"><h1 style="margin:0">Order #${o.id}</h1>${statusBadge(o.status)}<div class="spacer"></div>
+      <a class="btn btn-outline" href="/api/orders/${o.id}/invoice" download="invoice-${o.id}.pdf" data-testid="download-invoice">Download invoice</a>
+      ${o.status === 'Placed' ? '<button class="btn btn-danger" type="button" id="cancel-order">Cancel order</button>' : ''}</div>
+    <p class="muted">Placed on ${new Date(o.createdAt).toLocaleString('en-IN')} · Payment: ${o.payment.toUpperCase()}</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+      <table aria-label="Order items" style="grid-column:span 2"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>
+      ${o.items.map((i) => `<tr><td>${QS.esc(i.name)}</td><td>${QS.money(i.price)}</td><td>${i.qty}</td><td>${QS.money(i.lineTotal)}</td></tr>`).join('')}</tbody></table>
+      <div class="card"><h3>Ship to</h3><p data-testid="ship-to">${QS.esc(o.address.fullName)}<br>${QS.esc(o.address.line1)}<br>${QS.esc(o.address.city)} - ${QS.esc(o.address.pincode)}<br>Phone: ${QS.esc(o.address.phone)}</p>
+        <div class="summary-row"><span>Subtotal</span><span>${QS.money(o.subtotal)}</span></div>
+        ${o.discount ? `<div class="summary-row"><span>Discount (${QS.esc(o.coupon)})</span><span>− ${QS.money(o.discount)}</span></div>` : ''}
+        <div class="summary-row"><span>Shipping</span><span>${o.shipping ? QS.money(o.shipping) : 'Free'}</span></div>
+        <div class="summary-row total"><span>Total</span><span data-testid="order-total">${QS.money(o.total)}</span></div></div></div>`;
+    const cb = document.getElementById('cancel-order'); if (cb) cb.onclick = () => document.getElementById('cancel-dialog').showModal();
+  }
+  document.getElementById('keep-order').onclick = () => document.getElementById('cancel-dialog').close();
+  document.getElementById('confirm-cancel').onclick = async () => {
+    const r = await QS.api(`/api/orders/${id}/cancel`, { method: 'PATCH' }); document.getElementById('cancel-dialog').close();
+    if (r.ok) QS.toast('Order cancelled'); else QS.toast(r.data.message, 'error'); history.replaceState(null, '', location.pathname); render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

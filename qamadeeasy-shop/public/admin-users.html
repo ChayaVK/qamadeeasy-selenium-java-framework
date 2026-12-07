@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Users | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="admin">
+<div id="site-header"></div>
+<main>
+<div id="admin"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+async function adminGuard() {
+  const u = await QS.requireLogin(); if (!u) return null;
+  if (u.role !== 'admin') { document.querySelector('main').innerHTML = '<div class="card" data-testid="access-denied"><h1>Access denied</h1><p>You need an admin account to open this page.</p><a href="/products">Back to the shop</a></div>'; return null; }
+  return u;
+}
+const tabs = (cur) => `<div class="tabs" role="navigation" aria-label="Admin sections">${[['/admin', 'Dashboard'], ['/admin/products', 'Products'], ['/admin/users', 'Users']].map(([h, t]) => `<a href="${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</div>`;
+
+const st = { search: '', role: '', sort: 'id', order: 'asc', page: 1, limit: 10 };
+async function load() {
+  const qs = new URLSearchParams(Object.entries(st).filter(([, v]) => v !== ''));
+  const d = (await QS.api('/api/users?' + qs)).data;
+  document.getElementById('user-rows').innerHTML = d.items.map((u) => `<tr data-testid="user-row" data-user-id="${u.id}"><td>${u.id}</td><td>${QS.esc(u.name)}</td><td>${QS.esc(u.email)}</td><td>${u.role}</td>
+    <td><span class="badge ${u.status === 'active' ? 'badge-green' : 'badge-red'}">${u.status}</span></td><td>${new Date(u.createdAt).toLocaleDateString('en-IN')}</td>
+    <td><button class="btn btn-outline btn-sm" type="button" data-act="toggle">${u.status === 'active' ? 'Lock' : 'Unlock'}</button></td></tr>`).join('') || '<tr><td colspan="7">No users match</td></tr>';
+  document.getElementById('user-info').textContent = d.total ? `Page ${d.page} of ${d.pages} · ${d.total} users` : '0 users';
+  document.getElementById('prev-page').disabled = d.page <= 1; document.getElementById('next-page').disabled = d.page >= d.pages;
+  document.querySelectorAll('th[data-sort]').forEach((th) => th.setAttribute('aria-sort', th.dataset.sort === st.sort ? (st.order === 'asc' ? 'ascending' : 'descending') : 'none'));
+}
+(async () => {
+  if (!(await adminGuard())) return;
+  const sortTh = (k, t) => `<th data-sort="${k}"><button type="button">${t}</button></th>`;
+  document.getElementById('admin').innerHTML = `<h1>Admin panel</h1>${tabs('/admin/users')}
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" id="user-search" placeholder="Search name or email" aria-label="Search users" style="max-width:260px">
+      <label for="role-filter">Role</label><select id="role-filter" style="width:auto"><option value="">All roles</option><option value="customer">Customer</option><option value="admin">Admin</option></select>
+      <label for="page-size">Rows per page</label><select id="page-size" style="width:auto"><option>5</option><option selected>10</option><option>20</option></select>
+    </div>
+    <div style="overflow-x:auto"><table aria-label="Users" data-testid="users-table"><thead><tr>${sortTh('id', 'ID')}${sortTh('name', 'Name')}${sortTh('email', 'Email')}${sortTh('role', 'Role')}${sortTh('status', 'Status')}${sortTh('createdAt', 'Joined')}<th>Actions</th></tr></thead><tbody id="user-rows"></tbody></table></div>
+    <div class="row" style="margin-top:12px"><span class="muted" id="user-info" data-testid="user-info"></span><div class="spacer"></div><button class="btn btn-outline btn-sm" id="prev-page" type="button">Previous</button><button class="btn btn-outline btn-sm" id="next-page" type="button">Next</button></div>`;
+  let t; document.getElementById('user-search').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { st.search = e.target.value.trim(); st.page = 1; load(); }, 300); });
+  document.getElementById('role-filter').onchange = (e) => { st.role = e.target.value; st.page = 1; load(); };
+  document.getElementById('page-size').onchange = (e) => { st.limit = Number(e.target.value); st.page = 1; load(); };
+  document.getElementById('prev-page').onclick = () => { st.page--; load(); }; document.getElementById('next-page').onclick = () => { st.page++; load(); };
+  document.querySelector('thead').addEventListener('click', (e) => { const th = e.target.closest('th[data-sort]'); if (!th) return;
+    if (st.sort === th.dataset.sort) st.order = st.order === 'asc' ? 'desc' : 'asc'; else { st.sort = th.dataset.sort; st.order = 'asc'; } load(); });
+  document.getElementById('user-rows').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-act="toggle"]'); if (!b) return; const id = b.closest('tr').dataset.userId;
+    const r = await QS.api('/api/users/' + id, { method: 'PATCH', body: { status: b.textContent === 'Lock' ? 'locked' : 'active' } });
+    if (r.ok) QS.toast(`User ${r.data.status === 'locked' ? 'locked' : 'unlocked'}`); else QS.toast(r.data.message, 'error'); load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>

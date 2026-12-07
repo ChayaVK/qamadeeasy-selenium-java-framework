@@ -1,0 +1,20 @@
+{
+  "customer": {
+    "name": "Asha Rao",
+    "email": "customer@qamadeeasy.shop",
+    "password": "Customer@123",
+    "role": "customer"
+  },
+  "admin": {
+    "name": "Admin",
+    "email": "admin@qamadeeasy.shop",
+    "password": "Admin@123",
+    "role": "admin"
+  },
+  "locked": {
+    "name": "Locked User",
+    "email": "locked@qamadeeasy.shop",
+    "password": "Locked@123",
+    "role": "customer"
+  }
+}

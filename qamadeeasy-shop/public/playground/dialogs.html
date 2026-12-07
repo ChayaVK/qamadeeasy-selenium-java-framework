@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts and dialogs | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Alerts and dialogs</nav>
+<h1>Alerts and dialogs</h1>
+<p class="muted">Browser alert, confirm and prompt dialogs, and a page-made modal.</p>
+<div class="pg-box"><div class="row">
+<button class="btn btn-primary" type="button" id="alert-btn">Show alert</button>
+<button class="btn btn-primary" type="button" id="confirm-btn">Show confirm</button>
+<button class="btn btn-primary" type="button" id="prompt-btn">Show prompt</button>
+<button class="btn btn-outline" type="button" id="modal-btn">Open page modal</button></div>
+<p>Result: <span class="out" id="result" data-testid="dialog-result">Nothing yet</span></p></div>
+<dialog id="modal" aria-labelledby="modal-title"><h2 id="modal-title" style="margin-top:0">Subscribe to offers?</h2><p>This modal is part of the page, not a browser dialog.</p>
+<div class="row" style="justify-content:flex-end"><button class="btn btn-outline" type="button" id="modal-no">No thanks</button><button class="btn btn-primary" type="button" id="modal-yes">Yes, subscribe</button></div></dialog>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const out = (t) => (document.getElementById('result').textContent = t);
+document.getElementById('alert-btn').onclick = () => { alert('Your order has been saved'); out('Alert closed'); };
+document.getElementById('confirm-btn').onclick = () => out(confirm('Delete this item?') ? 'You clicked OK' : 'You clicked Cancel');
+document.getElementById('prompt-btn').onclick = () => { const v = prompt('What is your name?', 'Tester'); out(v === null ? 'You cancelled the prompt' : `Hello, ${v}!`); };
+const m = document.getElementById('modal');
+document.getElementById('modal-btn').onclick = () => m.showModal();
+document.getElementById('modal-yes').onclick = () => { m.close(); out('Subscribed from the modal'); };
+document.getElementById('modal-no').onclick = () => { m.close(); out('Modal closed without subscribing'); };
+</script>
+</body>
+</html>

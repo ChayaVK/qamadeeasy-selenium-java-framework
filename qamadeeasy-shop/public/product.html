@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="products">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:12px"><a href="/">Home</a> / <a href="/products">Products</a> / <span id="crumb">…</span></nav>
+<div id="product"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+function productCard(p) {
+  const left = p.stock === 0 ? '<span class="badge badge-red">Out of stock</span>' : p.stock <= 5 ? `<span class="badge badge-gold">Only ${p.stock} left</span>` : '<span class="badge badge-green">In stock</span>';
+  return `<article class="product-card" data-testid="product-card" data-product-id="${p.id}">
+    <a href="/products/${p.id}" tabindex="-1"><img src="${p.image}" alt="${QS.esc(p.name)}" width="400" height="300"></a>
+    <div class="body">
+      <span class="muted small">${QS.esc(p.brand)} · ${QS.esc(p.category)}</span>
+      <h3><a href="/products/${p.id}" data-testid="product-name">${QS.esc(p.name)}</a></h3>
+      <span class="rating" aria-label="Rated ${p.rating} out of 5">★ ${p.rating} <span class="muted">(${p.reviews.toLocaleString('en-IN')})</span></span>
+      <div><span class="price" data-testid="product-price">${QS.money(p.price)}</span>${p.mrp > p.price ? `<span class="mrp">${QS.money(p.mrp)}</span>` : ''}</div>
+      <div>${left}</div>
+      <div class="spacer"></div>
+      <button class="btn btn-primary add-to-cart" type="button" data-id="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>${p.stock === 0 ? 'Out of stock' : 'Add to cart'}</button>
+    </div>
+  </article>`;
+}
+async function addToCart(id, qty, btn) {
+  const u = await QS.me();
+  if (!u) { location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search); return; }
+  if (btn) btn.disabled = true;
+  const r = await QS.api('/api/cart/items', { method: 'POST', body: { productId: id, qty: qty || 1 } });
+  if (btn) btn.disabled = false;
+  if (r.ok) { QS.toast('Added to cart'); QS.refreshCartCount(); } else QS.toast(r.data.message, 'error');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.add-to-cart'); if (b) addToCart(Number(b.dataset.id), 1, b); });
+
+(async () => {
+  const id = Number(location.pathname.split('/')[2]);
+  const r = await QS.api('/api/products/' + id); const box = document.getElementById('product');
+  if (!r.ok) { document.title = 'Product not found | QAMadeEasy Shop'; box.innerHTML = `<div class="card"><h1>Product not found</h1><p>${QS.esc(r.data.message)}</p><a class="btn btn-primary" href="/products">Back to products</a></div>`; return; }
+  const p = r.data; document.title = p.name + ' | QAMadeEasy Shop'; document.getElementById('crumb').textContent = p.name;
+  const stock = p.stock === 0 ? '<span class="badge badge-red" data-testid="stock-status">Out of stock</span>' : p.stock <= 5 ? `<span class="badge badge-gold" data-testid="stock-status">Only ${p.stock} left</span>` : '<span class="badge badge-green" data-testid="stock-status">In stock</span>';
+  const max = Math.min(10, p.stock);
+  box.innerHTML = `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">
+    <img src="${p.image}" alt="${QS.esc(p.name)}" style="width:100%;border-radius:14px;border:1px solid var(--line)">
+    <div class="card">
+      <span class="muted">${QS.esc(p.brand)} · ${QS.esc(p.category)}</span>
+      <h1 style="margin:4px 0 8px">${QS.esc(p.name)}</h1>
+      <div class="rating">★ ${p.rating} out of 5 · ${p.reviews.toLocaleString('en-IN')} reviews</div>
+      <p><span class="price" data-testid="product-price" style="font-size:26px">${QS.money(p.price)}</span>${p.mrp > p.price ? `<span class="mrp">${QS.money(p.mrp)}</span> <span class="badge badge-green">${Math.round((1 - p.price / p.mrp) * 100)}% off</span>` : ''}</p>
+      <p>${stock}</p>
+      <p>${QS.esc(p.description)}</p>
+      <div class="row">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" aria-label="Decrease quantity" id="minus">−</button><span id="qty" data-testid="qty">1</span><button type="button" aria-label="Increase quantity" id="plus">+</button>
+        </div>
+        <button class="btn btn-primary" id="add" ${p.stock === 0 ? 'disabled' : ''}>${p.stock === 0 ? 'Out of stock' : 'Add to cart'}</button>
+      </div>
+      <h2>Specifications</h2>
+      <table aria-label="Specifications"><tbody>${Object.entries(p.specs).map(([k, v]) => `<tr><th scope="row">${QS.esc(k)}</th><td>${QS.esc(v)}</td></tr>`).join('')}</tbody></table>
+    </div></div>`;
+  let qty = 1; const q = document.getElementById('qty');
+  document.getElementById('minus').onclick = () => { qty = Math.max(1, qty - 1); q.textContent = qty; };
+  document.getElementById('plus').onclick = () => { qty = Math.min(Math.max(max, 1), qty + 1); q.textContent = qty; };
+  document.getElementById('add').onclick = (e) => addToCart(p.id, qty, e.target);
+})();
+</script>
+</body>
+</html>

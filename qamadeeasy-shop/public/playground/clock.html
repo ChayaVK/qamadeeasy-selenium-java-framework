@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time and timers | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Time and timers</nav>
+<h1>Time and timers</h1>
+<p class="muted">A flash sale countdown and a session timeout warning. Control the browser clock in your tests to check them without waiting.</p>
+<div class="pg-box"><h2>Flash sale</h2><p>Sale ends in <strong id="countdown" data-testid="countdown">10:00</strong></p><p class="out" id="sale-state" data-testid="sale-state">Sale is live</p></div>
+<div class="pg-box"><h2>Session timeout</h2><p class="muted">A warning appears after 5 minutes without activity.</p><div class="alert alert-error hidden" role="alert" id="timeout-warning" data-testid="timeout-warning">Your session is about to expire.</div></div>
+<div class="pg-box"><h2>Today</h2><p>Today is <strong id="today" data-testid="today"></strong></p></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+let left = 600; const cd = document.getElementById('countdown');
+const tick = setInterval(() => { left--; cd.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+  if (left <= 0) { clearInterval(tick); document.getElementById('sale-state').textContent = 'Sale has ended'; } }, 1000);
+setTimeout(() => document.getElementById('timeout-warning').classList.remove('hidden'), 5 * 60 * 1000);
+document.getElementById('today').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+</script>
+</body>
+</html>

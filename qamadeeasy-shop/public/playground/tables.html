@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web tables | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Web tables</nav>
+<h1>Web tables</h1>
+<p class="muted">Read cells, find a row by its text, sort by a column, select rows, and page through results.</p>
+<div class="pg-box"><h2>Team results</h2><div class="row" style="margin-bottom:8px"><label for="t-filter">Filter</label><input id="t-filter" type="search" placeholder="Type a name" style="max-width:240px"><span class="spacer"></span><button class="btn btn-danger btn-sm" type="button" id="delete-selected" disabled>Delete selected</button></div>
+<table aria-label="Test results" data-testid="results-table"><thead><tr><th><input type="checkbox" aria-label="Select all rows" id="select-all"></th><th><button type="button" data-k="name">Tester</button></th><th><button type="button" data-k="suite">Suite</button></th><th><button type="button" data-k="passed">Passed</button></th><th><button type="button" data-k="failed">Failed</button></th><th>Status</th></tr></thead><tbody id="t-body"></tbody></table>
+<div class="row" style="margin-top:10px"><span class="muted" id="t-info" data-testid="table-info"></span><span class="spacer"></span><button class="btn btn-outline btn-sm" type="button" id="t-prev">Previous</button><button class="btn btn-outline btn-sm" type="button" id="t-next">Next</button></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+let rows = [['Asha', 'Login', 24, 0], ['Ravi', 'Cart', 18, 2], ['Meera', 'Checkout', 30, 1], ['Kabir', 'Search', 12, 0], ['Diya', 'Profile', 9, 3], ['Arjun', 'Admin', 15, 0], ['Sara', 'API', 40, 4], ['Rohan', 'Orders', 22, 0], ['Isha', 'Invoice', 6, 1], ['Vikram', 'Payments', 17, 0], ['Neha', 'Coupons', 11, 2], ['Karan', 'Register', 14, 0]]
+  .map(([name, suite, passed, failed], i) => ({ id: i + 1, name, suite, passed, failed }));
+let sortK = null, dir = 1, page = 1; const per = 5; const sel = new Set();
+function draw() {
+  const q = document.getElementById('t-filter').value.trim().toLowerCase();
+  let list = rows.filter((r) => !q || r.name.toLowerCase().includes(q));
+  if (sortK) list = list.slice().sort((a, b) => (a[sortK] > b[sortK] ? 1 : a[sortK] < b[sortK] ? -1 : 0) * dir);
+  const pages = Math.max(1, Math.ceil(list.length / per)); page = Math.min(page, pages);
+  document.getElementById('t-body').innerHTML = list.slice((page - 1) * per, page * per).map((r) => `<tr data-row-id="${r.id}"><td><input type="checkbox" aria-label="Select ${r.name}" ${sel.has(r.id) ? 'checked' : ''}></td><td>${r.name}</td><td>${r.suite}</td><td>${r.passed}</td><td>${r.failed}</td><td>${r.failed ? '<span class="badge badge-red">Failed</span>' : '<span class="badge badge-green">Passed</span>'}</td></tr>`).join('') || '<tr><td colspan="6">No rows match</td></tr>';
+  document.getElementById('t-info').textContent = `Page ${page} of ${pages} · ${list.length} rows`;
+  document.getElementById('t-prev').disabled = page === 1; document.getElementById('t-next').disabled = page === pages;
+  document.getElementById('delete-selected').disabled = sel.size === 0;
+  document.querySelectorAll('th button[data-k]').forEach((b) => b.parentElement.setAttribute('aria-sort', b.dataset.k === sortK ? (dir === 1 ? 'ascending' : 'descending') : 'none'));
+}
+document.querySelector('thead').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (!b) return; dir = sortK === b.dataset.k ? -dir : 1; sortK = b.dataset.k; draw(); });
+document.getElementById('t-filter').oninput = () => { page = 1; draw(); };
+document.getElementById('t-prev').onclick = () => { page--; draw(); }; document.getElementById('t-next').onclick = () => { page++; draw(); };
+document.getElementById('t-body').addEventListener('change', (e) => { const id = Number(e.target.closest('tr').dataset.rowId); e.target.checked ? sel.add(id) : sel.delete(id); draw(); });
+document.getElementById('select-all').onchange = (e) => { document.querySelectorAll('#t-body tr[data-row-id]').forEach((tr) => { const id = Number(tr.dataset.rowId); e.target.checked ? sel.add(id) : sel.delete(id); }); draw(); };
+document.getElementById('delete-selected').onclick = () => { rows = rows.filter((r) => !sel.has(r.id)); sel.clear(); document.getElementById('select-all').checked = false; draw(); QS.toast('Selected rows deleted'); };
+draw();
+</script>
+</body>
+</html>

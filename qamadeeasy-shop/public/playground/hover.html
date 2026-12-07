@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover | Playground | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="playground">
+<div id="site-header"></div>
+<main>
+<nav aria-label="Breadcrumb" class="small muted" style="margin-bottom:10px"><a href="/playground">Playground</a> / Hover</nav>
+<h1>Hover</h1>
+<p class="muted">A menu that opens on hover, cards that show details on hover, and a tooltip.</p>
+<style>
+.hmenu{position:relative;display:inline-block}.hmenu .sub{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;min-width:200px;box-shadow:0 8px 20px rgba(0,0,0,.12);z-index:5}
+.hmenu:hover .sub{display:block}.hmenu .sub a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink)}.hmenu .sub a:hover{background:var(--bg)}
+.hcard{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.hcard .cap{position:absolute;inset:auto 0 0 0;background:rgba(22,34,62,.9);color:#fff;padding:10px;display:none}.hcard:hover .cap{display:block}
+.tip{position:relative;display:inline-block;border-bottom:1px dashed var(--muted);cursor:help}.tip [role=tooltip]{display:none;position:absolute;bottom:130%;left:0;background:var(--navy);color:#fff;padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:13px}.tip:hover [role=tooltip],.tip:focus [role=tooltip]{display:block}
+</style>
+<div class="pg-box"><h2>Hover menu</h2><div class="hmenu"><button class="btn btn-primary" type="button">Categories ▾</button>
+<div class="sub" data-testid="hover-menu"><a href="/products?category=Phones">Phones</a><a href="/products?category=Laptops">Laptops</a><a href="/products?category=Audio">Audio</a></div></div></div>
+<div class="pg-box"><h2>Cards with hidden details</h2><div class="grid grid-3">
+<div class="hcard" data-testid="hover-card"><img src="/images/products/1.svg" alt="Nova X1 Phone" style="width:100%;display:block"><div class="cap">Nova X1 Phone · ₹24,999</div></div>
+<div class="hcard" data-testid="hover-card"><img src="/images/products/7.svg" alt="Orbit Pro 14 Laptop" style="width:100%;display:block"><div class="cap">Orbit Pro 14 Laptop · ₹72,999</div></div>
+<div class="hcard" data-testid="hover-card"><img src="/images/products/12.svg" alt="Pulse Buds Pro" style="width:100%;display:block"><div class="cap">Pulse Buds Pro · ₹6,999</div></div></div></div>
+<div class="pg-box"><h2>Tooltip</h2><p>Shipping is free on orders above <span class="tip" tabindex="0">₹999<span role="tooltip">Coupon discounts are taken off first</span></span>.</p></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+
+</script>
+</body>
+</html>

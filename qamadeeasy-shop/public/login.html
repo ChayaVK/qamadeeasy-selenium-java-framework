@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="login">
+<div id="site-header"></div>
+<main>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start;max-width:960px;margin:0 auto">
+  <div class="card">
+    <h1>Log in</h1>
+    <div id="notice"></div>
+    <div class="alert alert-error hidden" role="alert" id="login-error" data-testid="login-error"></div>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com"><span class="error" data-error-for="email"></span></div>
+      <div class="field"><label for="password">Password</label><div class="row" style="flex-wrap:nowrap;gap:8px"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password"><button class="btn btn-outline btn-sm" type="button" id="show-password" aria-pressed="false">Show</button></div><span class="error" data-error-for="password"></span></div>
+      <button class="btn btn-primary" type="submit" id="login-button" style="width:100%">Log in</button>
+    </form>
+    <p class="small">New here? <a href="/register">Create an account</a></p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Test users</h2>
+    <table aria-label="Test users" data-testid="test-users"><thead><tr><th>Email</th><th>Password</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>customer@qamadeeasy.shop</td><td>Customer@123</td><td>A normal customer</td></tr>
+      <tr><td>customer2@qamadeeasy.shop</td><td>Customer@123</td><td>A second customer</td></tr>
+      <tr><td>admin@qamadeeasy.shop</td><td>Admin@123</td><td>Can open the admin panel</td></tr>
+      <tr><td>locked@qamadeeasy.shop</td><td>Locked@123</td><td>Account is locked</td></tr>
+      <tr><td>slow@qamadeeasy.shop</td><td>Slow@123</td><td>Every request takes 2.5 seconds</td></tr>
+      <tr><td>glitch@qamadeeasy.shop</td><td>Glitch@123</td><td>Has hidden bugs to find</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.get('registered')) document.getElementById('notice').innerHTML = '<div class="alert alert-success" role="status">Account created. You can log in now.</div>';
+document.getElementById('show-password').addEventListener('click', (e) => { const pw = document.getElementById('password'); const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; e.target.textContent = show ? 'Hide' : 'Show'; e.target.setAttribute('aria-pressed', String(show)); });
+const form = document.getElementById('login-form'); const errBox = document.getElementById('login-error');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault(); errBox.classList.add('hidden');
+  const email = form.email.value.trim(), password = form.password.value; const errors = {};
+  if (!email) errors.email = 'Email is required'; if (!password) errors.password = 'Password is required';
+  QS.showErrors(form, errors); if (Object.keys(errors).length) return;
+  const btn = document.getElementById('login-button'); btn.disabled = true; btn.textContent = 'Logging in…';
+  const r = await QS.api('/api/auth/login', { method: 'POST', body: { email, password } });
+  btn.disabled = false; btn.textContent = 'Log in';
+  if (!r.ok) { errBox.textContent = r.data.message; errBox.classList.remove('hidden'); return; }
+  localStorage.setItem('qms_user', JSON.stringify({ id: r.data.user.id, name: r.data.user.name, role: r.data.user.role }));
+  const next = params.get('next'); location.href = next && next.startsWith('/') ? next : '/products';
+});
+</script>
+</body>
+</html>

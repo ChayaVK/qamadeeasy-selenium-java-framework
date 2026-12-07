@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | QAMadeEasy Shop</title>
+<link rel="icon" href="/images/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<main>
+<h1>Checkout</h1>
+<div id="checkout"><div class="spinner" role="progressbar" aria-label="Loading"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="/js/app.js"></script>
+<script>
+(async () => {
+  const u = await QS.requireLogin(); if (!u) return;
+  const c = (await QS.api('/api/cart')).data; const box = document.getElementById('checkout');
+  if (!c.items.length) { box.innerHTML = '<div class="card"><h2 style="margin-top:0">Your cart is empty</h2><a class="btn btn-primary" href="/products">Continue shopping</a></div>'; return; }
+  const coupon = new URLSearchParams(location.search).get('coupon') || '';
+  box.innerHTML = `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">
+  <form class="card" id="checkout-form" novalidate style="grid-column:span 2">
+    <div class="alert alert-error hidden" role="alert" id="checkout-error"></div>
+    <h2 style="margin-top:0">Shipping address</h2>
+    <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" value="${QS.esc(u.name)}"><span class="error" data-error-for="fullName"></span></div>
+    <div class="field"><label for="line1">Address</label><input id="line1" name="line1" type="text" value="${QS.esc(u.address.line1)}"><span class="error" data-error-for="line1"></span></div>
+    <div class="row" style="align-items:start">
+      <div class="field" style="flex:1"><label for="city">City</label><input id="city" name="city" type="text" value="${QS.esc(u.address.city)}"><span class="error" data-error-for="city"></span></div>
+      <div class="field" style="flex:1"><label for="pincode">PIN code</label><input id="pincode" name="pincode" type="text" inputmode="numeric" maxlength="6" value="${QS.esc(u.address.pincode)}"><span class="error" data-error-for="pincode"></span></div>
+    </div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" maxlength="10" value="${QS.esc(u.phone)}"><span class="error" data-error-for="phone"></span></div>
+    <fieldset style="border:0;padding:0;margin:0 0 14px"><legend style="font-weight:700;margin-bottom:6px">Payment method</legend>
+      <label class="row" style="gap:6px"><input type="radio" name="payment" value="cod" checked> Cash on delivery</label>
+      <label class="row" style="gap:6px"><input type="radio" name="payment" value="upi"> UPI</label>
+      <label class="row" style="gap:6px"><input type="radio" name="payment" value="card"> Card (practice only, no card details are asked)</label>
+      <span class="error" data-error-for="payment"></span></fieldset>
+    <div class="field"><label for="coupon">Coupon code (optional)</label><input id="coupon" name="coupon" type="text" value="${QS.esc(coupon)}"><span class="error" data-error-for="coupon"></span></div>
+    <button class="btn btn-gold" type="submit" id="place-order">Place order</button>
+  </form>
+  <aside class="card" aria-label="Order summary"><h2 style="margin-top:0">Order summary</h2>
+    ${c.items.map((i) => `<div class="summary-row"><span>${QS.esc(i.name)} × ${i.qty}</span><span>${QS.money(i.lineTotal)}</span></div>`).join('')}
+    <div class="summary-row total"><span>Subtotal</span><span data-testid="subtotal">${QS.money(c.subtotal)}</span></div>
+    <p class="muted small">Coupon discount and shipping are added when you place the order.</p></aside></div>`;
+  const form = document.getElementById('checkout-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); const btn = document.getElementById('place-order'); btn.disabled = true; btn.textContent = 'Placing order…';
+    const f = Object.fromEntries(new FormData(form));
+    const r = await QS.api('/api/orders', { method: 'POST', body: { address: { fullName: f.fullName, line1: f.line1, city: f.city, pincode: f.pincode, phone: f.phone }, payment: f.payment, coupon: f.coupon || undefined } });
+    btn.disabled = false; btn.textContent = 'Place order';
+    if (r.ok) { location.href = `/orders/${r.data.id}?placed=1`; return; }
+    QS.showErrors(form, r.data.errors || {}); const eb = document.getElementById('checkout-error'); eb.textContent = r.data.message; eb.classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
