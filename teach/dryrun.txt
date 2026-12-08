@@ -1,0 +1,243 @@
+### -Dcucumber.execution.dry-run=true -Dcucumber.filter.tags=not @demo
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+
+@cart @smoke
+Scenario: Adding 2 of a product makes the line total price x 2 # src/test/resources/features/cart.feature:5
+
+@cart
+Scenario Outline: Coupon QA10 gives the right discount # src/test/resources/features/cart.feature:21
+
+@cart
+Scenario Outline: Coupon WELCOME100 gives the right discount # src/test/resources/features/cart.feature:22
+  ✔ Given I am logged in as a new customer                     # com.qamadeeasy.bdd.steps.LoginSteps.iAmLoggedInAsANewCustomer()
+  ✔ When I add 2 of product 12 to the cart                     # com.qamadeeasy.bdd.steps.CartSteps.iAddToTheCart(int,int)
+  ✔ Given a new customer has these items in the cart:        # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 2        |
+  ✔ When I open the cart                                     # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ Then the line total of "Pulse Buds Pro" is 13998 rupees    # com.qamadeeasy.bdd.steps.CartSteps.theLineTotalIs(java.lang.String,int)
+  ✔ And I apply the coupon "WELCOME100"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I apply the coupon "QA10"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 1400 rupees                   # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount   # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+  ✔ Then the discount is 100 rupees                          # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount         # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@cart
+Scenario: An expired coupon is rejected                   # src/test/resources/features/cart.feature:25
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I apply the coupon "EXPIRED20"                    # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then I see the coupon error "This coupon has expired" # com.qamadeeasy.bdd.steps.CartSteps.iSeeTheCouponError(java.lang.String)
+
+@cart
+Scenario: Emptying the cart removes everything           # src/test/resources/features/cart.feature:33
+  ✔ Given a new customer has these items in the cart:    # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+      | 12         | 2        |
+  ✔ When I open the cart                                 # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ Then the cart has 2 items                            # com.qamadeeasy.bdd.steps.CartSteps.theCartHasItems(int)
+  ✔ When I empty the cart                                # com.qamadeeasy.bdd.steps.CartSteps.iEmptyTheCart()
+  ✔ Then the cart is empty on the page and on the server # com.qamadeeasy.bdd.steps.CartSteps.theCartIsEmpty()
+
+@cart
+Scenario Outline: Coupon FLAT500 gives the right discount # src/test/resources/features/cart.feature:23
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 7          | 1        |
+
+@checkout @smoke @screenshots
+Scenario: A new customer places an order with cash on delivery  # src/test/resources/features/checkout.feature:5
+  ✔ Given a new customer has these items in the cart:           # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+  ✔ When I open the cart                                        # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I check out to this address paying by cash on delivery: # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then I see this message:                                    # com.qamadeeasy.bdd.steps.CheckoutSteps.iSeeThisMessage(java.lang.String)
+      """
+      Thank you! Your order #<order id> has been placed.
+      """
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I apply the coupon "FLAT500"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 500 rupees                       # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount      # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@checkout
+Scenario Outline: Paying by UPI also places the order # src/test/resources/features/checkout.feature:31
+  ✔ Given a new customer has these items in the cart: # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+  ✔ When I open the cart                              # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I check out to this address paying by UPI:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then the order status is "Placed"                 # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+  ✔ And the order status is "Placed"                            # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+
+@checkout
+Scenario Outline: Paying by card also places the order # src/test/resources/features/checkout.feature:32
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ And I check out to this address paying by card:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then the order status is "Placed"                  # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+
+@login @smoke
+Scenario: A registered customer can log in   # src/test/resources/features/login.feature:11
+  ✔ Given I am on the login page             # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+  ✔ When I log in as the "customer" user     # com.qamadeeasy.bdd.steps.LoginSteps.iLogInAs(java.lang.String)
+  ✔ Then I see the products page             # com.qamadeeasy.bdd.steps.LoginSteps.iSeeTheProductsPage()
+  ✔ And the header greets me with "Hi, Asha" # com.qamadeeasy.bdd.steps.LoginSteps.theHeaderGreetsMe(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (locked account)                  # src/test/resources/features/login.feature:22
+  ✔ Given I am on the login page                                                # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+  ✔ When I log in with email "locked@qamadeeasy.shop" and password "Locked@123" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "locked"                                     # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (unknown email)                     # src/test/resources/features/login.feature:24
+  ✔ Given I am on the login page                                                  # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+  ✔ When I log in with email "nobody@qamadeeasy.shop" and password "Customer@123" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "incorrect"                                    # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (wrong password)                    # src/test/resources/features/login.feature:23
+  ✔ Given I am on the login page                                                  # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+  ✔ When I log in with email "customer@qamadeeasy.shop" and password "Wrong@1234" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "incorrect"                                    # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@search @smoke
+Scenario Outline: Searching for "nova" shows the matching products # src/test/resources/features/search.feature:16
+  ✔ Given I am on the products page                                # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+  ✔ When I search for "nova"                                       # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 5 products                                          # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+  ✔ And every product name contains "Nova"                         # com.qamadeeasy.bdd.steps.ProductSteps.everyNameContains(java.lang.String)
+
+@search
+Scenario: Searching for "buds" shows exactly these products # src/test/resources/features/search.feature:19
+  ✔ Given I am on the products page                         # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+  ✔ When I search for "buds"                                # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see these products:                              # com.qamadeeasy.bdd.steps.ProductSteps.iSeeTheseProducts(java.util.List)
+      | Pulse Buds Pro  |
+      | Pulse Buds Lite |
+
+@search @smoke
+Scenario Outline: Searching for "laptop" shows the matching products # src/test/resources/features/search.feature:17
+  ✔ Given I am on the products page                                  # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+  ✔ When I search for "laptop"                                       # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 6 products                                            # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+  ✔ And every product name contains "Laptop"                         # com.qamadeeasy.bdd.steps.ProductSteps.everyNameContains(java.lang.String)
+
+@search
+Scenario: A search with no matches shows nothing # src/test/resources/features/search.feature:25
+  ✔ Given I am on the products page              # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+  ✔ When I search for "qwerty"                   # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 0 products                        # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+
+@search
+Scenario: Sorting by price from low to high # src/test/resources/features/search.feature:29
+  ✔ Given I am on the products page         # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+  ✔ When I sort by price from low to high   # com.qamadeeasy.bdd.steps.ProductSteps.iSortByPriceLowToHigh()
+  ✔ Then the prices go up                   # com.qamadeeasy.bdd.steps.ProductSteps.thePricesGoUp()
+
+@wip
+Scenario: Saving a product for later            # src/test/resources/features/examples/wishlist.feature:6
+  ✔ Given I am logged in as a new customer      # com.qamadeeasy.bdd.steps.LoginSteps.iAmLoggedInAsANewCustomer()
+  ■ When I save "Pulse Buds Pro" to my wishlist
+  ↷ Then my wishlist has 1 product
+[ERROR] Tests run: 19, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.825 s <<< FAILURE! -- in TestSuite
+[ERROR] com.qamadeeasy.bdd.runners.CucumberRunner.runScenario["Saving a product for later", "Wishlist"](19) -- Time elapsed: 0.020 s <<< FAILURE!
+io.cucumber.testng.UndefinedStepException: 
+The step 'I save "Pulse Buds Pro" to my wishlist' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("I save {string} to my wishlist")
+public void i_save_to_my_wishlist(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("my wishlist has {int} product")
+public void my_wishlist_has_product(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.I save "Pulse Buds Pro" to my wishlist(file:///home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/src/test/resources/features/examples/wishlist.feature:8)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CucumberRunner.runScenario » UndefinedStep The step 'I save "Pulse Buds Pro" to my wishlist' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("I save {string} to my wishlist")
+public void i_save_to_my_wishlist(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("my wishlist has {int} product")
+public void my_wishlist_has_product(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[INFO] 
+[ERROR] Tests run: 19, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.520 s
+[INFO] Finished at: 2026-12-08T04:48:45Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project qamadeeasy-selenium-framework: There are test failures.
+[ERROR] 
+[ERROR] See /home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+EXIT 1

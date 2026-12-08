@@ -1,0 +1,205 @@
+### cross
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ qamadeeasy-selenium-framework ---
+[INFO] Deleting /home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+04:52:20 INFO  [main] ConfigReader - Test environment: qa
+04:52:20 INFO  [main] TestListener - ===== Suite 'Cross-browser' started =====
+Dec 08, 2026 4:52:22 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+Dec 08, 2026 4:52:22 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:22 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:22 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:23 INFO  [TestNG-tests-3] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+04:52:23 INFO  [TestNG-tests-1] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+04:52:24 INFO  [TestNG-tests-1] steps - Open the cart page
+04:52:24 INFO  [TestNG-tests-3] steps - Open the cart page
+04:52:24 INFO  [TestNG-tests-1] steps - Apply coupon QA10
+04:52:24 INFO  [TestNG-tests-3] steps - Apply coupon QA10
+04:52:25 INFO  [TestNG-tests-1] steps - Proceed to checkout
+04:52:25 INFO  [TestNG-tests-3] steps - Proceed to checkout
+04:52:25 INFO  [TestNG-tests-1] steps - Fill the shipping address for Asha Rao
+04:52:25 INFO  [TestNG-tests-3] steps - Fill the shipping address for Asha Rao
+04:52:26 INFO  [TestNG-tests-1] steps - Choose payment: cod
+04:52:26 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:26 INFO  [TestNG-tests-2] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+04:52:26 INFO  [TestNG-tests-1] steps - Place the order
+04:52:27 INFO  [TestNG-tests-3] steps - Choose payment: cod
+04:52:27 INFO  [TestNG-tests-3] steps - Place the order
+04:52:27 INFO  [TestNG-tests-2] steps - Open the cart page
+04:52:27 INFO  [TestNG-tests-1] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+04:52:27 INFO  [TestNG-tests-3] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+04:52:28 INFO  [TestNG-tests-2] steps - Apply coupon QA10
+Dec 08, 2026 4:52:28 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:28 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:28 INFO  [TestNG-tests-1] TestListener - >>> START LoginTests.customerCanLogIn
+Dec 08, 2026 4:52:28 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:28 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:28 INFO  [TestNG-tests-3] TestListener - >>> START LoginTests.customerCanLogIn
+04:52:28 INFO  [TestNG-tests-1] steps - Open the login page
+04:52:28 INFO  [TestNG-tests-3] steps - Open the login page
+04:52:29 INFO  [TestNG-tests-1] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+04:52:29 INFO  [TestNG-tests-3] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+04:52:29 INFO  [TestNG-tests-1] TestListener - <<< PASS  LoginTests.customerCanLogIn
+04:52:30 INFO  [TestNG-tests-2] steps - Proceed to checkout
+04:52:30 INFO  [TestNG-tests-3] TestListener - <<< PASS  LoginTests.customerCanLogIn
+Dec 08, 2026 4:52:30 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:30 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:30 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:52:30 INFO  [TestNG-tests-1] steps - Open the products page
+04:52:31 INFO  [TestNG-tests-2] steps - Fill the shipping address for Asha Rao
+04:52:31 INFO  [TestNG-tests-1] steps - Search for 'nova'
+04:52:31 INFO  [TestNG-tests-2] steps - Choose payment: cod
+Dec 08, 2026 4:52:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:31 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:31 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:52:31 INFO  [TestNG-tests-3] steps - Open the products page
+04:52:31 INFO  [TestNG-tests-2] steps - Place the order
+04:52:32 INFO  [TestNG-tests-3] steps - Search for 'nova'
+04:52:32 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:52:32 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+Dec 08, 2026 4:52:32 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:32 INFO  [TestNG-tests-2] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+04:52:32 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:32 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:32 INFO  [TestNG-tests-1] steps - Open the products page
+04:52:33 INFO  [TestNG-tests-1] steps - Search for 'buds'
+Dec 08, 2026 4:52:33 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:33 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:33 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:33 INFO  [TestNG-tests-3] steps - Open the products page
+04:52:33 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:34 INFO  [TestNG-tests-3] steps - Search for 'buds'
+Dec 08, 2026 4:52:34 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:34 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:34 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:34 INFO  [TestNG-tests-1] steps - Open the products page
+04:52:34 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:34 INFO  [TestNG-tests-1] steps - Search for 'laptop'
+Dec 08, 2026 4:52:35 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:35 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:35 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:35 INFO  [TestNG-tests-3] steps - Open the products page
+04:52:35 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:35 INFO  [TestNG-tests-3] steps - Search for 'laptop'
+Dec 08, 2026 4:52:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:36 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:36 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:52:36 INFO  [TestNG-tests-1] steps - Open the products page
+04:52:36 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:36 INFO  [TestNG-tests-1] steps - Search for 'qwerty'
+04:52:37 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+Dec 08, 2026 4:52:37 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:37 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:37 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:52:37 INFO  [TestNG-tests-3] steps - Open the products page
+04:52:38 INFO  [TestNG-tests-3] steps - Search for 'qwerty'
+Dec 08, 2026 4:52:38 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:38 INFO  [TestNG-tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:52:38 INFO  [TestNG-tests-1] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+04:52:38 INFO  [TestNG-tests-1] steps - Open the login page
+04:52:38 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:38 INFO  [TestNG-tests-2] TestListener - >>> START LoginTests.customerCanLogIn
+04:52:38 INFO  [TestNG-tests-2] steps - Open the login page
+04:52:38 INFO  [TestNG-tests-1] steps - Log in as Test 031dcc01 <test.031dcc01@example.com>
+04:52:39 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:52:39 INFO  [TestNG-tests-2] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+04:52:39 INFO  [TestNG-tests-1] steps - Open product 12
+04:52:39 INFO  [TestNG-tests-1] steps - Set quantity to 2
+04:52:39 INFO  [TestNG-tests-1] steps - Add to cart
+Dec 08, 2026 4:52:40 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:52:40 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 158.0.4370.45 (local, headless)
+04:52:40 INFO  [TestNG-tests-3] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+04:52:40 INFO  [TestNG-tests-3] steps - Open the login page
+04:52:40 INFO  [TestNG-tests-1] steps - Open the cart
+04:52:40 INFO  [TestNG-tests-3] steps - Log in as Test 6ceb49bd <test.6ceb49bd@example.com>
+04:52:40 INFO  [TestNG-tests-1] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+04:52:41 INFO  [TestNG-tests-2] TestListener - <<< PASS  LoginTests.customerCanLogIn
+04:52:41 INFO  [TestNG-tests-3] steps - Open product 12
+04:52:41 INFO  [TestNG-tests-3] steps - Set quantity to 2
+04:52:41 INFO  [TestNG-tests-3] steps - Add to cart
+04:52:41 INFO  [TestNG-tests-3] steps - Open the cart
+04:52:41 INFO  [TestNG-tests-3] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+04:52:44 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:44 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:52:44 INFO  [TestNG-tests-2] steps - Open the products page
+04:52:44 INFO  [TestNG-tests-2] steps - Search for 'nova'
+04:52:45 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:52:48 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:48 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:48 INFO  [TestNG-tests-2] steps - Open the products page
+04:52:49 INFO  [TestNG-tests-2] steps - Search for 'buds'
+04:52:50 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:52:52 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:52 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:52 INFO  [TestNG-tests-2] steps - Open the products page
+04:52:53 INFO  [TestNG-tests-2] steps - Search for 'laptop'
+04:52:54 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:52:57 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:52:57 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:52:57 INFO  [TestNG-tests-2] steps - Open the products page
+04:52:58 INFO  [TestNG-tests-2] steps - Search for 'qwerty'
+04:52:58 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:53:01 INFO  [TestNG-tests-2] DriverFactory - Started firefox 161.0 (local, headless)
+04:53:01 INFO  [TestNG-tests-2] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+04:53:01 INFO  [TestNG-tests-2] steps - Open the login page
+04:53:01 INFO  [TestNG-tests-2] steps - Log in as Test 3ff2cef4 <test.3ff2cef4@example.com>
+04:53:02 INFO  [TestNG-tests-2] steps - Open product 12
+04:53:03 INFO  [TestNG-tests-2] steps - Set quantity to 2
+04:53:03 INFO  [TestNG-tests-2] steps - Add to cart
+04:53:03 INFO  [TestNG-tests-2] steps - Open the cart
+04:53:04 INFO  [TestNG-tests-2] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+04:53:04 INFO  [main] TestListener - ===== Suite 'Cross-browser' finished. Extent report: target/reports/extent-report.html =====
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 46.10 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  50.671 s
+[INFO] Finished at: 2026-12-08T04:53:05Z
+[INFO] ------------------------------------------------------------------------
+EXIT 0

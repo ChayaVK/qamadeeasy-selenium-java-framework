@@ -1,0 +1,84 @@
+### rerun
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+04:49:28 INFO  [main] ConfigReader - Test environment: qa
+
+@demo
+Scenario: The greeting has the wrong name on purpose # src/test/resources/features/examples/failure-demo.feature:6
+Dec 08, 2026 4:49:29 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:29 INFO  [main] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:29 INFO  [main] steps - Scenario: The greeting has the wrong name on purpose
+04:49:29 INFO  [main] steps - Open the login page
+  ✔ Given I am on the login page                     # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+04:49:29 INFO  [main] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+  ✔ When I log in as the "customer" user             # com.qamadeeasy.bdd.steps.LoginSteps.iLogInAs(java.lang.String)
+  ✘ Then the header greets me with "Hi, Ravi"        # com.qamadeeasy.bdd.steps.LoginSteps.theHeaderGreetsMe(java.lang.String)
+        java.lang.AssertionError: Greeting was: Hi, Asha ▾ expected [true] but found [false]
+        	at org.testng.Assert.fail(Assert.java:111)
+        	at org.testng.Assert.failNotEquals(Assert.java:1590)
+        	at org.testng.Assert.assertTrue(Assert.java:57)
+        	at com.qamadeeasy.bdd.steps.LoginSteps.theHeaderGreetsMe(LoginSteps.java:43)
+        	at ✽.the header greets me with "Hi, Ravi"(file:///home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/src/test/resources/features/examples/failure-demo.feature:9)
+
+        Embedding failure screenshot [image/png 67284 bytes]
+
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.026 s <<< FAILURE! -- in TestSuite
+[ERROR] com.qamadeeasy.bdd.runners.FailedScenariosRunner.runScenario["The greeting has the wrong name on purpose", "Failure demo"](1) -- Time elapsed: 1.716 s <<< FAILURE!
+java.lang.AssertionError: Greeting was: Hi, Asha ▾ expected [true] but found [false]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1590)
+	at org.testng.Assert.assertTrue(Assert.java:57)
+	at com.qamadeeasy.bdd.steps.LoginSteps.theHeaderGreetsMe(LoginSteps.java:43)
+	at ✽.the header greets me with "Hi, Ravi"(file:///home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/src/test/resources/features/examples/failure-demo.feature:9)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   FailedScenariosRunner.runScenario Greeting was: Hi, Asha ▾ expected [true] but found [false]
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.622 s
+[INFO] Finished at: 2026-12-08T04:49:30Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project qamadeeasy-selenium-framework: There are test failures.
+[ERROR] 
+[ERROR] See /home/runner/work/qamadeeasy-selenium-java-framework/qamadeeasy-selenium-java-framework/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+EXIT 1

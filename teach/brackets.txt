@@ -1,0 +1,161 @@
+### -Dcucumber.filter.tags=(@cart or @checkout) and not @smoke
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+04:49:07 INFO  [main] ConfigReader - Test environment: qa
+
+@cart
+Scenario Outline: Coupon QA10 gives the right discount # src/test/resources/features/cart.feature:21
+
+@cart
+Scenario Outline: Coupon FLAT500 gives the right discount # src/test/resources/features/cart.feature:23
+
+@cart
+Scenario Outline: Coupon WELCOME100 gives the right discount # src/test/resources/features/cart.feature:22
+Dec 08, 2026 4:49:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+Dec 08, 2026 4:49:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+Dec 08, 2026 4:49:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:09 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:09 INFO  [TestNG-PoolService-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:09 INFO  [TestNG-PoolService-3] steps - Scenario: Coupon FLAT500 gives the right discount
+04:49:09 INFO  [TestNG-PoolService-1] steps - Scenario: Coupon QA10 gives the right discount
+04:49:09 INFO  [TestNG-PoolService-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:09 INFO  [TestNG-PoolService-2] steps - Scenario: Coupon WELCOME100 gives the right discount
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 2        |
+04:49:11 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 7          | 1        |
+04:49:11 INFO  [TestNG-PoolService-3] steps - Open the cart page
+  ✔ Given a new customer has these items in the cart:        # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+04:49:11 INFO  [TestNG-PoolService-2] steps - Open the cart page
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:11 INFO  [TestNG-PoolService-3] steps - Apply coupon FLAT500
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:11 INFO  [TestNG-PoolService-1] steps - Apply coupon QA10
+  ✔ When I open the cart                                     # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:11 INFO  [TestNG-PoolService-2] steps - Apply coupon WELCOME100
+  ✔ And I apply the coupon "QA10"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ And I apply the coupon "FLAT500"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ And I apply the coupon "WELCOME100"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 100 rupees                          # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ Then the discount is 500 rupees                       # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ Then the discount is 1400 rupees                   # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount         # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+  ✔ And the total is the subtotal minus the discount   # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+  ✔ And the total is the subtotal minus the discount      # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@cart
+Scenario: An expired coupon is rejected                   # src/test/resources/features/cart.feature:25
+
+@cart
+Scenario: Emptying the cart removes everything           # src/test/resources/features/cart.feature:33
+
+@checkout
+Scenario Outline: Paying by UPI also places the order # src/test/resources/features/checkout.feature:31
+Dec 08, 2026 4:49:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:12 INFO  [TestNG-PoolService-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:12 INFO  [TestNG-PoolService-3] steps - Scenario: An expired coupon is rejected
+Dec 08, 2026 4:49:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:12 INFO  [TestNG-PoolService-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:12 INFO  [TestNG-PoolService-2] steps - Scenario: Emptying the cart removes everything
+Dec 08, 2026 4:49:13 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:13 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:13 INFO  [TestNG-PoolService-1] steps - Scenario: Paying by UPI also places the order
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+04:49:13 INFO  [TestNG-PoolService-3] steps - Open the cart page
+  ✔ Given a new customer has these items in the cart: # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+04:49:13 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ Given a new customer has these items in the cart:    # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+      | 12         | 2        |
+04:49:13 INFO  [TestNG-PoolService-2] steps - Open the cart page
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:13 INFO  [TestNG-PoolService-3] steps - Apply coupon EXPIRED20
+  ✔ When I open the cart                              # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:13 INFO  [TestNG-PoolService-1] steps - Proceed to checkout
+  ✔ When I open the cart                                 # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ Then the cart has 2 items                            # com.qamadeeasy.bdd.steps.CartSteps.theCartHasItems(int)
+04:49:13 INFO  [TestNG-PoolService-2] steps - Empty the cart (and confirm)
+  ✔ When I empty the cart                                # com.qamadeeasy.bdd.steps.CartSteps.iEmptyTheCart()
+04:49:13 INFO  [TestNG-PoolService-1] steps - Fill the shipping address for Asha Rao
+  ✔ And I apply the coupon "EXPIRED20"                    # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the cart is empty on the page and on the server # com.qamadeeasy.bdd.steps.CartSteps.theCartIsEmpty()
+  ✔ Then I see the coupon error "This coupon has expired" # com.qamadeeasy.bdd.steps.CartSteps.iSeeTheCouponError(java.lang.String)
+
+@checkout
+Scenario Outline: Paying by card also places the order # src/test/resources/features/checkout.feature:32
+04:49:14 INFO  [TestNG-PoolService-1] steps - Choose payment: upi
+Dec 08, 2026 4:49:14 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:14 INFO  [TestNG-PoolService-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:14 INFO  [TestNG-PoolService-2] steps - Scenario: Paying by card also places the order
+04:49:14 INFO  [TestNG-PoolService-1] steps - Place the order
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+04:49:14 INFO  [TestNG-PoolService-2] steps - Open the cart page
+  ✔ And I check out to this address paying by UPI:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:15 INFO  [TestNG-PoolService-2] steps - Proceed to checkout
+  ✔ Then the order status is "Placed"                 # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+04:49:15 INFO  [TestNG-PoolService-2] steps - Fill the shipping address for Asha Rao
+04:49:15 INFO  [TestNG-PoolService-2] steps - Choose payment: card
+04:49:15 INFO  [TestNG-PoolService-2] steps - Place the order
+  ✔ And I check out to this address paying by card:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then the order status is "Placed"                  # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.926 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.575 s
+[INFO] Finished at: 2026-12-08T04:49:16Z
+[INFO] ------------------------------------------------------------------------
+EXIT 0

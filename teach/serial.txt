@@ -1,0 +1,328 @@
+### serial
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+04:49:55 INFO  [main] ConfigReader - Test environment: qa
+
+@cart @smoke
+Scenario: Adding 2 of a product makes the line total price x 2 # src/test/resources/features/cart.feature:5
+Dec 08, 2026 4:49:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:56 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:56 INFO  [TestNG-PoolService-1] steps - Scenario: Adding 2 of a product makes the line total price x 2
+04:49:57 INFO  [TestNG-PoolService-1] steps - Open the login page
+04:49:57 INFO  [TestNG-PoolService-1] steps - Log in as Test f0e7b0f8 <test.f0e7b0f8@example.com>
+  ✔ Given I am logged in as a new customer                     # com.qamadeeasy.bdd.steps.LoginSteps.iAmLoggedInAsANewCustomer()
+04:49:57 INFO  [TestNG-PoolService-1] steps - Open product 12
+04:49:57 INFO  [TestNG-PoolService-1] steps - Set quantity to 2
+04:49:57 INFO  [TestNG-PoolService-1] steps - Add to cart
+04:49:57 INFO  [TestNG-PoolService-1] steps - Open the cart
+  ✔ When I add 2 of product 12 to the cart                     # com.qamadeeasy.bdd.steps.CartSteps.iAddToTheCart(int,int)
+  ✔ Then the line total of "Pulse Buds Pro" is 13998 rupees    # com.qamadeeasy.bdd.steps.CartSteps.theLineTotalIs(java.lang.String,int)
+
+@cart
+Scenario Outline: Coupon QA10 gives the right discount # src/test/resources/features/cart.feature:21
+Dec 08, 2026 4:49:58 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:49:58 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:49:58 INFO  [TestNG-PoolService-1] steps - Scenario: Coupon QA10 gives the right discount
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 2        |
+04:49:59 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:49:59 INFO  [TestNG-PoolService-1] steps - Apply coupon QA10
+  ✔ And I apply the coupon "QA10"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 1400 rupees                   # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount   # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@cart
+Scenario Outline: Coupon WELCOME100 gives the right discount # src/test/resources/features/cart.feature:22
+Dec 08, 2026 4:50:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:00 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:00 INFO  [TestNG-PoolService-1] steps - Scenario: Coupon WELCOME100 gives the right discount
+  ✔ Given a new customer has these items in the cart:        # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+04:50:00 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                                     # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:50:00 INFO  [TestNG-PoolService-1] steps - Apply coupon WELCOME100
+  ✔ And I apply the coupon "WELCOME100"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 100 rupees                          # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount         # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@cart
+Scenario Outline: Coupon FLAT500 gives the right discount # src/test/resources/features/cart.feature:23
+Dec 08, 2026 4:50:01 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:01 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:01 INFO  [TestNG-PoolService-1] steps - Scenario: Coupon FLAT500 gives the right discount
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 7          | 1        |
+04:50:01 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:50:01 INFO  [TestNG-PoolService-1] steps - Apply coupon FLAT500
+  ✔ And I apply the coupon "FLAT500"                      # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then the discount is 500 rupees                       # com.qamadeeasy.bdd.steps.CartSteps.theDiscountIs(int)
+  ✔ And the total is the subtotal minus the discount      # com.qamadeeasy.bdd.steps.CartSteps.theTotalIsSubtotalMinusDiscount()
+
+@cart
+Scenario: An expired coupon is rejected                   # src/test/resources/features/cart.feature:25
+Dec 08, 2026 4:50:02 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:02 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:02 INFO  [TestNG-PoolService-1] steps - Scenario: An expired coupon is rejected
+  ✔ Given a new customer has these items in the cart:     # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+04:50:02 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                                  # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:50:02 INFO  [TestNG-PoolService-1] steps - Apply coupon EXPIRED20
+  ✔ And I apply the coupon "EXPIRED20"                    # com.qamadeeasy.bdd.steps.CartSteps.iApplyTheCoupon(java.lang.String)
+  ✔ Then I see the coupon error "This coupon has expired" # com.qamadeeasy.bdd.steps.CartSteps.iSeeTheCouponError(java.lang.String)
+
+@cart
+Scenario: Emptying the cart removes everything           # src/test/resources/features/cart.feature:33
+Dec 08, 2026 4:50:03 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:03 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:03 INFO  [TestNG-PoolService-1] steps - Scenario: Emptying the cart removes everything
+  ✔ Given a new customer has these items in the cart:    # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+      | 12         | 2        |
+04:50:03 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                                 # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+  ✔ Then the cart has 2 items                            # com.qamadeeasy.bdd.steps.CartSteps.theCartHasItems(int)
+04:50:03 INFO  [TestNG-PoolService-1] steps - Empty the cart (and confirm)
+  ✔ When I empty the cart                                # com.qamadeeasy.bdd.steps.CartSteps.iEmptyTheCart()
+  ✔ Then the cart is empty on the page and on the server # com.qamadeeasy.bdd.steps.CartSteps.theCartIsEmpty()
+
+@checkout @smoke @screenshots
+Scenario: A new customer places an order with cash on delivery  # src/test/resources/features/checkout.feature:5
+Dec 08, 2026 4:50:04 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:04 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:04 INFO  [TestNG-PoolService-1] steps - Scenario: A new customer places an order with cash on delivery
+  ✔ Given a new customer has these items in the cart:           # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 12         | 1        |
+
+        Embedding after step [image/png 181788 bytes]
+
+04:50:04 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                                        # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+
+        Embedding after step [image/png 66249 bytes]
+
+04:50:04 INFO  [TestNG-PoolService-1] steps - Proceed to checkout
+04:50:04 INFO  [TestNG-PoolService-1] steps - Fill the shipping address for Asha Rao
+04:50:05 INFO  [TestNG-PoolService-1] steps - Choose payment: cod
+04:50:05 INFO  [TestNG-PoolService-1] steps - Place the order
+  ✔ And I check out to this address paying by cash on delivery: # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+
+        Embedding after step [image/png 65970 bytes]
+
+  ✔ Then I see this message:                                    # com.qamadeeasy.bdd.steps.CheckoutSteps.iSeeThisMessage(java.lang.String)
+      """
+      Thank you! Your order #<order id> has been placed.
+      """
+
+        Embedding after step [image/png 65970 bytes]
+
+  ✔ And the order status is "Placed"                            # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+
+        Embedding after step [image/png 65970 bytes]
+
+
+@checkout
+Scenario Outline: Paying by UPI also places the order # src/test/resources/features/checkout.feature:31
+Dec 08, 2026 4:50:06 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:06 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:06 INFO  [TestNG-PoolService-1] steps - Scenario: Paying by UPI also places the order
+  ✔ Given a new customer has these items in the cart: # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+04:50:06 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                              # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:50:06 INFO  [TestNG-PoolService-1] steps - Proceed to checkout
+04:50:06 INFO  [TestNG-PoolService-1] steps - Fill the shipping address for Asha Rao
+04:50:06 INFO  [TestNG-PoolService-1] steps - Choose payment: upi
+04:50:06 INFO  [TestNG-PoolService-1] steps - Place the order
+  ✔ And I check out to this address paying by UPI:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then the order status is "Placed"                 # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+
+@checkout
+Scenario Outline: Paying by card also places the order # src/test/resources/features/checkout.feature:32
+Dec 08, 2026 4:50:07 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:07 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:07 INFO  [TestNG-PoolService-1] steps - Scenario: Paying by card also places the order
+  ✔ Given a new customer has these items in the cart:  # com.qamadeeasy.bdd.steps.CartSteps.aNewCustomerHasTheseItems(java.util.List)
+      | product id | quantity |
+      | 1          | 1        |
+04:50:07 INFO  [TestNG-PoolService-1] steps - Open the cart page
+  ✔ When I open the cart                               # com.qamadeeasy.bdd.steps.CartSteps.iOpenTheCart()
+04:50:07 INFO  [TestNG-PoolService-1] steps - Proceed to checkout
+04:50:08 INFO  [TestNG-PoolService-1] steps - Fill the shipping address for Asha Rao
+04:50:08 INFO  [TestNG-PoolService-1] steps - Choose payment: card
+04:50:08 INFO  [TestNG-PoolService-1] steps - Place the order
+  ✔ And I check out to this address paying by card:    # com.qamadeeasy.bdd.steps.CheckoutSteps.iCheckOut(java.lang.String,com.qamadeeasy.models.Address)
+      | fullName | line1              | city   | pincode | phone      |
+      | Asha Rao | Lake View Street 4 | Mysuru | 570001  | 9000000002 |
+  ✔ Then the order status is "Placed"                  # com.qamadeeasy.bdd.steps.CheckoutSteps.theOrderStatusIs(java.lang.String)
+
+@login @smoke
+Scenario: A registered customer can log in   # src/test/resources/features/login.feature:11
+Dec 08, 2026 4:50:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:09 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:09 INFO  [TestNG-PoolService-1] steps - Scenario: A registered customer can log in
+04:50:09 INFO  [TestNG-PoolService-1] steps - Open the login page
+  ✔ Given I am on the login page             # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+04:50:09 INFO  [TestNG-PoolService-1] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+  ✔ When I log in as the "customer" user     # com.qamadeeasy.bdd.steps.LoginSteps.iLogInAs(java.lang.String)
+  ✔ Then I see the products page             # com.qamadeeasy.bdd.steps.LoginSteps.iSeeTheProductsPage()
+  ✔ And the header greets me with "Hi, Asha" # com.qamadeeasy.bdd.steps.LoginSteps.theHeaderGreetsMe(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (locked account)                  # src/test/resources/features/login.feature:22
+Dec 08, 2026 4:50:10 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:10 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:10 INFO  [TestNG-PoolService-1] steps - Scenario: Wrong details show an error (locked account)
+04:50:10 INFO  [TestNG-PoolService-1] steps - Open the login page
+  ✔ Given I am on the login page                                                # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+04:50:10 INFO  [TestNG-PoolService-1] steps - Try to log in as locked@qamadeeasy.shop (expecting an error)
+  ✔ When I log in with email "locked@qamadeeasy.shop" and password "Locked@123" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "locked"                                     # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (wrong password)                    # src/test/resources/features/login.feature:23
+Dec 08, 2026 4:50:11 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:11 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:11 INFO  [TestNG-PoolService-1] steps - Scenario: Wrong details show an error (wrong password)
+04:50:11 INFO  [TestNG-PoolService-1] steps - Open the login page
+  ✔ Given I am on the login page                                                  # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+04:50:11 INFO  [TestNG-PoolService-1] steps - Try to log in as customer@qamadeeasy.shop (expecting an error)
+  ✔ When I log in with email "customer@qamadeeasy.shop" and password "Wrong@1234" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "incorrect"                                    # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@login
+Scenario Outline: Wrong details show an error (unknown email)                     # src/test/resources/features/login.feature:24
+Dec 08, 2026 4:50:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:12 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:12 INFO  [TestNG-PoolService-1] steps - Scenario: Wrong details show an error (unknown email)
+04:50:12 INFO  [TestNG-PoolService-1] steps - Open the login page
+  ✔ Given I am on the login page                                                  # com.qamadeeasy.bdd.steps.LoginSteps.iAmOnTheLoginPage()
+04:50:12 INFO  [TestNG-PoolService-1] steps - Try to log in as nobody@qamadeeasy.shop (expecting an error)
+  ✔ When I log in with email "nobody@qamadeeasy.shop" and password "Customer@123" # com.qamadeeasy.bdd.steps.LoginSteps.iLogInWith(java.lang.String,java.lang.String)
+  ✔ Then I see an error containing "incorrect"                                    # com.qamadeeasy.bdd.steps.LoginSteps.iSeeAnErrorContaining(java.lang.String)
+
+@search @smoke
+Scenario Outline: Searching for "nova" shows the matching products # src/test/resources/features/search.feature:16
+Dec 08, 2026 4:50:13 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:13 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:13 INFO  [TestNG-PoolService-1] steps - Scenario: Searching for "nova" shows the matching products
+04:50:13 INFO  [TestNG-PoolService-1] steps - Open the products page
+  ✔ Given I am on the products page                                # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+04:50:13 INFO  [TestNG-PoolService-1] steps - Search for 'nova'
+  ✔ When I search for "nova"                                       # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 5 products                                          # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+  ✔ And every product name contains "Nova"                         # com.qamadeeasy.bdd.steps.ProductSteps.everyNameContains(java.lang.String)
+
+@search @smoke
+Scenario Outline: Searching for "laptop" shows the matching products # src/test/resources/features/search.feature:17
+Dec 08, 2026 4:50:14 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:14 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:14 INFO  [TestNG-PoolService-1] steps - Scenario: Searching for "laptop" shows the matching products
+04:50:14 INFO  [TestNG-PoolService-1] steps - Open the products page
+  ✔ Given I am on the products page                                  # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+04:50:14 INFO  [TestNG-PoolService-1] steps - Search for 'laptop'
+  ✔ When I search for "laptop"                                       # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 6 products                                            # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+  ✔ And every product name contains "Laptop"                         # com.qamadeeasy.bdd.steps.ProductSteps.everyNameContains(java.lang.String)
+
+@search
+Scenario: Searching for "buds" shows exactly these products # src/test/resources/features/search.feature:19
+Dec 08, 2026 4:50:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:15 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:15 INFO  [TestNG-PoolService-1] steps - Scenario: Searching for "buds" shows exactly these products
+04:50:15 INFO  [TestNG-PoolService-1] steps - Open the products page
+  ✔ Given I am on the products page                         # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+04:50:15 INFO  [TestNG-PoolService-1] steps - Search for 'buds'
+  ✔ When I search for "buds"                                # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see these products:                              # com.qamadeeasy.bdd.steps.ProductSteps.iSeeTheseProducts(java.util.List)
+      | Pulse Buds Pro  |
+      | Pulse Buds Lite |
+
+@search
+Scenario: A search with no matches shows nothing # src/test/resources/features/search.feature:25
+Dec 08, 2026 4:50:15 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:16 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:16 INFO  [TestNG-PoolService-1] steps - Scenario: A search with no matches shows nothing
+04:50:16 INFO  [TestNG-PoolService-1] steps - Open the products page
+  ✔ Given I am on the products page              # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+04:50:16 INFO  [TestNG-PoolService-1] steps - Search for 'qwerty'
+  ✔ When I search for "qwerty"                   # com.qamadeeasy.bdd.steps.ProductSteps.iSearchFor(java.lang.String)
+  ✔ Then I see 0 products                        # com.qamadeeasy.bdd.steps.ProductSteps.iSeeProducts(int)
+
+@search
+Scenario: Sorting by price from low to high # src/test/resources/features/search.feature:29
+Dec 08, 2026 4:50:16 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:50:16 INFO  [TestNG-PoolService-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:50:16 INFO  [TestNG-PoolService-1] steps - Scenario: Sorting by price from low to high
+04:50:16 INFO  [TestNG-PoolService-1] steps - Open the products page
+  ✔ Given I am on the products page         # com.qamadeeasy.bdd.steps.ProductSteps.iAmOnTheProductsPage()
+04:50:17 INFO  [TestNG-PoolService-1] steps - Sort by price-asc
+  ✔ When I sort by price from low to high   # com.qamadeeasy.bdd.steps.ProductSteps.iSortByPriceLowToHigh()
+  ✔ Then the prices go up                   # com.qamadeeasy.bdd.steps.ProductSteps.thePricesGoUp()
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.66 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.393 s
+[INFO] Finished at: 2026-12-08T04:50:17Z
+[INFO] ------------------------------------------------------------------------
