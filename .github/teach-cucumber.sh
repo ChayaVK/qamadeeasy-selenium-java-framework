@@ -25,5 +25,6 @@ echo "### serial" > $T/serial.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dhea
 echo "### firefox" > $T/firefox.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true -Dbrowser=firefox >> $T/firefox.txt 2>&1; echo "EXIT $?" >> $T/firefox.txt
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 >/dev/null 2>&1
 echo "### edge" > $T/edge.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true -Dbrowser=edge >> $T/edge.txt 2>&1; echo "EXIT $?" >> $T/edge.txt
+echo "### cross" > $T/cross.txt; mvn -B clean test -Dsuite=suites/cross-browser.xml -Dheadless=true >> $T/cross.txt 2>&1; echo "EXIT $?" >> $T/cross.txt
 ls -la target/cucumber >> $T/files.txt
 exit 0
