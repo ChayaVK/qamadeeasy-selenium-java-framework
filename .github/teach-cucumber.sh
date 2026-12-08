@@ -19,6 +19,7 @@ cp target/cucumber/report.html $T/report-demo.html
 cp target/cucumber/rerun.txt $T/rerun-after-demo.txt
 echo "### rerun" > $T/rerun.txt; mvn -B test -Dsuite=suites/cucumber-rerun.xml -Dheadless=true >> $T/rerun.txt 2>&1; echo "EXIT $?" >> $T/rerun.txt
 # serial vs parallel timing on the full set
+echo "### parallel" > $T/parallel.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true >> $T/parallel.txt 2>&1
 echo "### serial" > $T/serial.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true -Ddataproviderthreadcount=1 >> $T/serial.txt 2>&1
 ls -la target/cucumber >> $T/files.txt
 exit 0
