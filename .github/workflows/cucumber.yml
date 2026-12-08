@@ -11,7 +11,7 @@ on:
     inputs:
       tags:
         description: 'Which scenarios to run (a tag expression)'
-        default: 'not @wip'
+        default: 'not @wip and not @demo'
 
 concurrency:
   group: cucumber-${{ github.ref }}
@@ -51,7 +51,7 @@ jobs:
           mvn -B clean test
           -Dsuite=suites/cucumber.xml
           -Dheadless=true
-          "-Dcucumber.filter.tags=${{ github.event.inputs.tags || 'not @wip' }}" 2>&1 | tee mvn.log
+          "-Dcucumber.filter.tags=${{ github.event.inputs.tags || 'not @wip and not @demo' }}"
 
       - name: Run failed scenarios once more
         if: failure()
@@ -64,6 +64,10 @@ jobs:
           name: cucumber-report
           path: target/cucumber
           retention-days: 14
+
+      - name: Teaching runs (verification only)
+        if: always()
+        run: bash .github/teach-cucumber.sh
 
       - name: Publish results (verification only)
         if: always()

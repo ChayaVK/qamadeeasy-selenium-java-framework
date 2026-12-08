@@ -1,0 +1,22 @@
+#!/bin/bash
+# verification only: capture outputs for the Cucumber chapters
+set +e
+mkdir -p /tmp/res/teach
+T=/tmp/res/teach
+run() { name=$1; shift; echo "### $*" > $T/$name.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true "$@" >> $T/$name.txt 2>&1; echo "EXIT $?" >> $T/$name.txt; }
+run one "-Dcucumber.filter.tags=@login and @smoke"
+cp target/cucumber/report.html $T/report-one.html
+run smoke "-Dcucumber.filter.tags=@smoke"
+run cartnotsmoke "-Dcucumber.filter.tags=@cart and not @smoke"
+run loginorsearch "-Dcucumber.filter.tags=@login or @search"
+run wip "-Dcucumber.filter.tags=@wip"
+run dryrun "-Dcucumber.execution.dry-run=true" "-Dcucumber.filter.tags=not @demo"
+run name "-Dcucumber.filter.name=coupon" "-Dcucumber.filter.tags=not @wip and not @demo"
+run demo "-Dcucumber.filter.tags=@demo"
+cp target/cucumber/report.html $T/report-demo.html
+cp target/cucumber/rerun.txt $T/rerun-after-demo.txt
+echo "### rerun" > $T/rerun.txt; mvn -B test -Dsuite=suites/cucumber-rerun.xml -Dheadless=true >> $T/rerun.txt 2>&1; echo "EXIT $?" >> $T/rerun.txt
+# serial vs parallel timing on the full set
+echo "### serial" > $T/serial.txt; mvn -B test -Dsuite=suites/cucumber.xml -Dheadless=true -Ddataproviderthreadcount=1 >> $T/serial.txt 2>&1
+ls -la target/cucumber >> $T/files.txt
+exit 0

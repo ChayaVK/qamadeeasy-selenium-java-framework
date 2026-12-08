@@ -9,7 +9,7 @@ import org.testng.annotations.DataProvider;
 @CucumberOptions(
         features = "src/test/resources/features",       // where the .feature files are
         glue = "com.qamadeeasy.bdd",                     // where the step definitions and hooks are
-        tags = "not @wip",                               // skip scenarios still being written
+        tags = "not @wip and not @demo",                 // skip unfinished and demo scenarios
         plugin = {
                 "pretty",                                        // readable steps in the console
                 "html:target/cucumber/report.html",              // a one-page HTML report
