@@ -22,7 +22,7 @@
         <poi.version>5.5.1</poi.version>
         <log4j.version>2.25.4</log4j.version>
         <extent.version>5.1.2</extent.version>
-        <allure.version>2.34.0</allure.version>
+        <allure.version>3.2.0</allure.version>
         <cucumber.version>7.34.9</cucumber.version>
 
         <!-- what "mvn test" runs; override with -Dsuite=suites/smoke.xml -->
