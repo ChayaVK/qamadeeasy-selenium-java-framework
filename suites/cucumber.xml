@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Cucumber: every feature file, 3 scenarios at a time. -->
+<suite name="Cucumber" data-provider-thread-count="3">
+    <test name="Cucumber scenarios">
+        <classes>
+            <class name="com.qamadeeasy.bdd.runners.CucumberRunner"/>
+        </classes>
+    </test>
+</suite>

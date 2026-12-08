@@ -1,0 +1,80 @@
+# Runs the Cucumber scenarios: on every push to main, and from the Actions tab.
+name: Cucumber scenarios
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [ main, verify ]
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Which scenarios to run (a tag expression)'
+        default: 'not @wip'
+
+concurrency:
+  group: cucumber-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cucumber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Java 21 (with a Maven cache)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Node.js (to run the shop)
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Start the QAMadeEasy Shop
+        run: |
+          cd qamadeeasy-shop
+          nohup npm start > ../shop.log 2>&1 &
+          curl --silent --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/api/health
+
+      - name: Run the Cucumber scenarios (headless Chrome)
+        shell: bash
+        run: >
+          set -o pipefail;
+          mvn -B clean test
+          -Dsuite=suites/cucumber.xml
+          -Dheadless=true
+          "-Dcucumber.filter.tags=${{ github.event.inputs.tags || 'not @wip' }}" 2>&1 | tee mvn.log
+
+      - name: Run failed scenarios once more
+        if: failure()
+        run: mvn -B test -Dsuite=suites/cucumber-rerun.xml -Dheadless=true
+
+      - name: Upload the Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: cucumber-report
+          path: target/cucumber
+          retention-days: 14
+
+      - name: Publish results (verification only)
+        if: always()
+        run: |
+          mkdir -p /tmp/res
+          cp mvn.log /tmp/res/ 2>/dev/null || true
+          cp target/surefire-reports/*.txt /tmp/res/ 2>/dev/null || true
+          cp target/logs/test-run.log /tmp/res/ 2>/dev/null || true
+          cp /tmp/tags.txt /tmp/res/ 2>/dev/null || true
+          ls target/reports target/allure-report target/cucumber > /tmp/res/files.txt 2>&1 || true
+          cp -r target/cucumber /tmp/res/cucumber 2>/dev/null || true
+          cd /tmp/res && git init -q && git checkout -q -b r && git add -A
+          git -c user.email=ci@example.com -c user.name=ci commit -qm "results ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/results/${{ github.workflow == 'CI - smoke tests' && 'smoke' || github.job }}-${{ matrix.browser || 'all' }}
