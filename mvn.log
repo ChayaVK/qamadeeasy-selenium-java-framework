@@ -1,0 +1,102 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.qamadeeasy:qamadeeasy-selenium-framework >------------
+[INFO] Building QAMadeEasy Selenium Framework 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ qamadeeasy-selenium-framework ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ qamadeeasy-selenium-framework ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ qamadeeasy-selenium-framework ---
+[INFO] Copying 10 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ qamadeeasy-selenium-framework ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ qamadeeasy-selenium-framework ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+04:47:26 INFO  [main] ConfigReader - Test environment: qa
+04:47:26 INFO  [main] TestListener - ===== Suite 'Smoke' started =====
+Dec 08, 2026 4:47:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+Dec 08, 2026 4:47:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+Dec 08, 2026 4:47:31 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:47:31 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:31 INFO  [TestNG-test-Smoke tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:31 INFO  [TestNG-test-Smoke tests-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:31 INFO  [TestNG-test-Smoke tests-1] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+04:47:31 INFO  [TestNG-test-Smoke tests-2] TestListener - >>> START LoginTests.customerCanLogIn
+04:47:31 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:47:31 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+04:47:31 INFO  [TestNG-test-Smoke tests-2] steps - Open the login page
+04:47:32 INFO  [TestNG-test-Smoke tests-2] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+04:47:32 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'nova'
+04:47:32 INFO  [TestNG-test-Smoke tests-1] steps - Open the cart page
+04:47:32 INFO  [TestNG-test-Smoke tests-1] steps - Apply coupon QA10
+04:47:32 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+04:47:33 INFO  [TestNG-test-Smoke tests-2] TestListener - <<< PASS  LoginTests.customerCanLogIn
+04:47:33 INFO  [TestNG-test-Smoke tests-1] steps - Proceed to checkout
+04:47:33 INFO  [TestNG-test-Smoke tests-1] steps - Fill the shipping address for Asha Rao
+Dec 08, 2026 4:47:33 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:47:33 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:33 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:47:33 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+Dec 08, 2026 4:47:34 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:47:34 INFO  [TestNG-test-Smoke tests-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:34 INFO  [TestNG-test-Smoke tests-2] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+04:47:34 INFO  [TestNG-test-Smoke tests-2] steps - Open the login page
+04:47:34 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'buds'
+04:47:34 INFO  [TestNG-test-Smoke tests-2] steps - Log in as Test c039ec17 <test.c039ec17@example.com>
+04:47:34 INFO  [TestNG-test-Smoke tests-1] steps - Choose payment: cod
+04:47:34 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+04:47:34 INFO  [TestNG-test-Smoke tests-1] steps - Place the order
+04:47:35 INFO  [TestNG-test-Smoke tests-2] steps - Open product 12
+04:47:35 INFO  [TestNG-test-Smoke tests-2] steps - Set quantity to 2
+04:47:35 INFO  [TestNG-test-Smoke tests-2] steps - Add to cart
+Dec 08, 2026 4:47:35 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:47:35 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:35 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+04:47:35 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+04:47:35 INFO  [TestNG-test-Smoke tests-1] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+04:47:35 INFO  [TestNG-test-Smoke tests-2] steps - Open the cart
+04:47:35 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'laptop'
+04:47:35 INFO  [TestNG-test-Smoke tests-2] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+04:47:36 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+Dec 08, 2026 4:47:36 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 158, returning the closest version; found: 156; Please update to a Selenium version that supports CDP version 158
+04:47:36 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+04:47:36 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:47:36 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+04:47:36 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'qwerty'
+04:47:37 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+04:47:37 INFO  [main] TestListener - ===== Suite 'Smoke' finished. Extent report: target/reports/extent-report.html =====
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.35 s -- in TestSuite
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.418 s
+[INFO] Finished at: 2026-12-08T04:47:37Z
+[INFO] ------------------------------------------------------------------------

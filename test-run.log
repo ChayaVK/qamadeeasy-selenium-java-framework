@@ -1,0 +1,46 @@
+2026-12-08 04:47:26.203 INFO  [main] ConfigReader - Test environment: qa
+2026-12-08 04:47:26.211 INFO  [main] TestListener - ===== Suite 'Smoke' started =====
+2026-12-08 04:47:31.223 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:31.223 INFO  [TestNG-test-Smoke tests-1] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:31.225 INFO  [TestNG-test-Smoke tests-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:31.334 INFO  [TestNG-test-Smoke tests-1] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+2026-12-08 04:47:31.334 INFO  [TestNG-test-Smoke tests-2] TestListener - >>> START LoginTests.customerCanLogIn
+2026-12-08 04:47:31.334 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-08 04:47:31.336 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+2026-12-08 04:47:31.340 INFO  [TestNG-test-Smoke tests-2] steps - Open the login page
+2026-12-08 04:47:32.027 INFO  [TestNG-test-Smoke tests-2] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-08 04:47:32.237 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'nova'
+2026-12-08 04:47:32.692 INFO  [TestNG-test-Smoke tests-1] steps - Open the cart page
+2026-12-08 04:47:32.857 INFO  [TestNG-test-Smoke tests-1] steps - Apply coupon QA10
+2026-12-08 04:47:32.933 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-08 04:47:33.119 INFO  [TestNG-test-Smoke tests-2] TestListener - <<< PASS  LoginTests.customerCanLogIn
+2026-12-08 04:47:33.326 INFO  [TestNG-test-Smoke tests-1] steps - Proceed to checkout
+2026-12-08 04:47:33.688 INFO  [TestNG-test-Smoke tests-1] steps - Fill the shipping address for Asha Rao
+2026-12-08 04:47:33.877 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:33.887 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-08 04:47:33.895 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+2026-12-08 04:47:34.054 INFO  [TestNG-test-Smoke tests-2] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:34.057 INFO  [TestNG-test-Smoke tests-2] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+2026-12-08 04:47:34.074 INFO  [TestNG-test-Smoke tests-2] steps - Open the login page
+2026-12-08 04:47:34.305 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'buds'
+2026-12-08 04:47:34.327 INFO  [TestNG-test-Smoke tests-2] steps - Log in as Test c039ec17 <test.c039ec17@example.com>
+2026-12-08 04:47:34.673 INFO  [TestNG-test-Smoke tests-1] steps - Choose payment: cod
+2026-12-08 04:47:34.679 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-08 04:47:34.830 INFO  [TestNG-test-Smoke tests-1] steps - Place the order
+2026-12-08 04:47:35.010 INFO  [TestNG-test-Smoke tests-2] steps - Open product 12
+2026-12-08 04:47:35.146 INFO  [TestNG-test-Smoke tests-2] steps - Set quantity to 2
+2026-12-08 04:47:35.409 INFO  [TestNG-test-Smoke tests-2] steps - Add to cart
+2026-12-08 04:47:35.424 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:35.439 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-08 04:47:35.439 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+2026-12-08 04:47:35.628 INFO  [TestNG-test-Smoke tests-1] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+2026-12-08 04:47:35.691 INFO  [TestNG-test-Smoke tests-2] steps - Open the cart
+2026-12-08 04:47:35.723 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'laptop'
+2026-12-08 04:47:35.959 INFO  [TestNG-test-Smoke tests-2] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+2026-12-08 04:47:36.138 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-08 04:47:36.629 INFO  [TestNG-test-Smoke tests-3] DriverFactory - Started chrome 158.0.8127.88 (local, headless)
+2026-12-08 04:47:36.634 INFO  [TestNG-test-Smoke tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-08 04:47:36.634 INFO  [TestNG-test-Smoke tests-3] steps - Open the products page
+2026-12-08 04:47:36.806 INFO  [TestNG-test-Smoke tests-3] steps - Search for 'qwerty'
+2026-12-08 04:47:37.039 INFO  [TestNG-test-Smoke tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-08 04:47:37.407 INFO  [main] TestListener - ===== Suite 'Smoke' finished. Extent report: target/reports/extent-report.html =====
