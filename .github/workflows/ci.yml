@@ -33,7 +33,7 @@ jobs:
           cache: maven
 
       - name: Set up Node.js (to run the shop)
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
