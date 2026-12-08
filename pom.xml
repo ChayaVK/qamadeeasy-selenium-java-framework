@@ -23,6 +23,7 @@
         <log4j.version>2.25.4</log4j.version>
         <extent.version>5.1.2</extent.version>
         <allure.version>2.34.0</allure.version>
+        <cucumber.version>7.34.9</cucumber.version>
 
         <!-- what "mvn test" runs; override with -Dsuite=suites/smoke.xml -->
         <suite>suites/regression.xml</suite>
@@ -81,6 +82,27 @@
             <artifactId>allure-testng</artifactId>
             <version>${allure.version}</version>
         </dependency>
+        <!-- #region cucumber -->
+        <!-- Cucumber (Part 6): feature files in plain English, run by TestNG -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-testng</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- #endregion -->
     </dependencies>
 
     <build>

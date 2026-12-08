@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Runs only the scenarios that failed in the last Cucumber run (target/cucumber/rerun.txt). -->
+<suite name="Cucumber failed scenarios">
+    <test name="Failed scenarios">
+        <classes>
+            <class name="com.qamadeeasy.bdd.runners.FailedScenariosRunner"/>
+        </classes>
+    </test>
+</suite>
