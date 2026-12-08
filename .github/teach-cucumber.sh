@@ -11,7 +11,9 @@ run cartnotsmoke "-Dcucumber.filter.tags=@cart and not @smoke"
 run loginorsearch "-Dcucumber.filter.tags=@login or @search"
 run wip "-Dcucumber.filter.tags=@wip"
 run dryrun "-Dcucumber.execution.dry-run=true" "-Dcucumber.filter.tags=not @demo"
-run name "-Dcucumber.filter.name=coupon" "-Dcucumber.filter.tags=not @wip and not @demo"
+run name "-Dcucumber.filter.name=Coupon" "-Dcucumber.filter.tags=not @wip and not @demo"
+run feature "-Dcucumber.features=src/test/resources/features/login.feature"
+run brackets "-Dcucumber.filter.tags=(@cart or @checkout) and not @smoke"
 run demo "-Dcucumber.filter.tags=@demo"
 cp target/cucumber/report.html $T/report-demo.html
 cp target/cucumber/rerun.txt $T/rerun-after-demo.txt

@@ -82,6 +82,7 @@
             <artifactId>allure-testng</artifactId>
             <version>${allure.version}</version>
         </dependency>
+        <!-- #region cucumber -->
         <!-- Cucumber (Part 6): feature files in plain English, run by TestNG -->
         <dependency>
             <groupId>io.cucumber</groupId>
@@ -101,6 +102,7 @@
             <version>${cucumber.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- #endregion -->
     </dependencies>
 
     <build>
