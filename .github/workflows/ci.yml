@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload the reports
         if: always()                # also when tests fail: that's when you need them most
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: smoke-reports
           path: |
