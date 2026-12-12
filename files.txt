@@ -1,0 +1,14 @@
+ls: cannot access 'target/cucumber': No such file or directory
+target/allure-report:
+app.js
+data
+export
+favicon.ico
+history
+index.html
+plugin
+styles.css
+widgets
+
+target/reports:
+extent-report.html
