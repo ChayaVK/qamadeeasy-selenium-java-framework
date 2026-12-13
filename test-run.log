@@ -1,0 +1,133 @@
+2026-12-13 09:03:40.009 INFO  [main] ConfigReader - Test environment: docker
+2026-12-13 09:03:40.014 INFO  [main] TestListener - ===== Suite 'Cross-browser' started =====
+2026-12-13 09:03:40.918 INFO  [TestNG-tests-3] GridStatus - Selenium Grid is ready at http://selenium-hub:4444
+2026-12-13 09:03:43.058 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:43.059 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:03:43.133 INFO  [TestNG-tests-1] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:43.134 INFO  [TestNG-tests-3] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:44.358 INFO  [TestNG-tests-1] steps - Open the cart page
+2026-12-13 09:03:44.438 INFO  [TestNG-tests-3] steps - Open the cart page
+2026-12-13 09:03:44.673 INFO  [TestNG-tests-1] steps - Apply coupon QA10
+2026-12-13 09:03:44.773 INFO  [TestNG-tests-3] steps - Apply coupon QA10
+2026-12-13 09:03:45.302 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:03:45.305 INFO  [TestNG-tests-2] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:45.396 INFO  [TestNG-tests-1] steps - Proceed to checkout
+2026-12-13 09:03:45.571 INFO  [TestNG-tests-3] steps - Proceed to checkout
+2026-12-13 09:03:45.747 INFO  [TestNG-tests-1] steps - Fill the shipping address for Asha Rao
+2026-12-13 09:03:45.754 INFO  [TestNG-tests-2] steps - Open the cart page
+2026-12-13 09:03:45.924 INFO  [TestNG-tests-3] steps - Fill the shipping address for Asha Rao
+2026-12-13 09:03:46.538 INFO  [TestNG-tests-1] steps - Choose payment: cod
+2026-12-13 09:03:46.659 INFO  [TestNG-tests-1] steps - Place the order
+2026-12-13 09:03:46.707 INFO  [TestNG-tests-2] steps - Apply coupon QA10
+2026-12-13 09:03:46.813 INFO  [TestNG-tests-3] steps - Choose payment: cod
+2026-12-13 09:03:47.015 INFO  [TestNG-tests-3] steps - Place the order
+2026-12-13 09:03:47.155 INFO  [TestNG-tests-2] steps - Proceed to checkout
+2026-12-13 09:03:47.230 INFO  [TestNG-tests-1] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:47.416 INFO  [TestNG-tests-2] steps - Fill the shipping address for Asha Rao
+2026-12-13 09:03:47.644 INFO  [TestNG-tests-3] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:48.056 INFO  [TestNG-tests-2] steps - Choose payment: cod
+2026-12-13 09:03:48.220 INFO  [TestNG-tests-2] steps - Place the order
+2026-12-13 09:03:48.464 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:48.469 INFO  [TestNG-tests-1] TestListener - >>> START LoginTests.customerCanLogIn
+2026-12-13 09:03:48.537 INFO  [TestNG-tests-1] steps - Open the login page
+2026-12-13 09:03:48.874 INFO  [TestNG-tests-1] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-13 09:03:49.075 INFO  [TestNG-tests-2] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+2026-12-13 09:03:49.136 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:03:49.141 INFO  [TestNG-tests-3] TestListener - >>> START LoginTests.customerCanLogIn
+2026-12-13 09:03:49.141 INFO  [TestNG-tests-3] steps - Open the login page
+2026-12-13 09:03:49.551 INFO  [TestNG-tests-3] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-13 09:03:49.815 INFO  [TestNG-tests-1] TestListener - <<< PASS  LoginTests.customerCanLogIn
+2026-12-13 09:03:50.430 INFO  [TestNG-tests-3] TestListener - <<< PASS  LoginTests.customerCanLogIn
+2026-12-13 09:03:50.737 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:50.752 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:03:50.753 INFO  [TestNG-tests-1] steps - Open the products page
+2026-12-13 09:03:51.194 INFO  [TestNG-tests-1] steps - Search for 'nova'
+2026-12-13 09:03:51.834 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:03:51.885 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:03:51.894 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:03:51.895 INFO  [TestNG-tests-3] steps - Open the products page
+2026-12-13 09:03:52.383 INFO  [TestNG-tests-3] steps - Search for 'nova'
+2026-12-13 09:03:53.094 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:53.106 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:03:53.111 INFO  [TestNG-tests-1] steps - Open the products page
+2026-12-13 09:03:53.197 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:03:53.549 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:03:53.555 INFO  [TestNG-tests-2] TestListener - >>> START LoginTests.customerCanLogIn
+2026-12-13 09:03:53.557 INFO  [TestNG-tests-2] steps - Open the login page
+2026-12-13 09:03:53.584 INFO  [TestNG-tests-1] steps - Search for 'buds'
+2026-12-13 09:03:53.912 INFO  [TestNG-tests-2] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-13 09:03:54.242 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:03:54.783 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:03:54.792 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:03:54.792 INFO  [TestNG-tests-3] steps - Open the products page
+2026-12-13 09:03:55.448 INFO  [TestNG-tests-3] steps - Search for 'buds'
+2026-12-13 09:03:55.643 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:55.647 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:03:55.647 INFO  [TestNG-tests-1] steps - Open the products page
+2026-12-13 09:03:55.765 INFO  [TestNG-tests-2] TestListener - <<< PASS  LoginTests.customerCanLogIn
+2026-12-13 09:03:56.094 INFO  [TestNG-tests-1] steps - Search for 'laptop'
+2026-12-13 09:03:56.194 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:03:56.614 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:03:57.472 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:03:57.477 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:03:57.477 INFO  [TestNG-tests-3] steps - Open the products page
+2026-12-13 09:03:57.787 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:57.790 INFO  [TestNG-tests-1] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:03:57.792 INFO  [TestNG-tests-1] steps - Open the products page
+2026-12-13 09:03:57.983 INFO  [TestNG-tests-3] steps - Search for 'laptop'
+2026-12-13 09:03:58.175 INFO  [TestNG-tests-1] steps - Search for 'qwerty'
+2026-12-13 09:03:58.539 INFO  [TestNG-tests-1] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:03:58.614 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:03:59.716 INFO  [TestNG-tests-1] DriverFactory - Started chrome 157.0.8103.38 (on Selenium Grid, with a window)
+2026-12-13 09:03:59.720 INFO  [TestNG-tests-1] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:03:59.747 INFO  [TestNG-tests-1] steps - Open the login page
+2026-12-13 09:04:00.069 INFO  [TestNG-tests-1] steps - Log in as Test 090e4ce4 <test.090e4ce4@example.com>
+2026-12-13 09:04:00.130 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:04:00.136 INFO  [TestNG-tests-3] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:04:00.136 INFO  [TestNG-tests-3] steps - Open the products page
+2026-12-13 09:04:00.316 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:04:00.322 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:04:00.322 INFO  [TestNG-tests-2] steps - Open the products page
+2026-12-13 09:04:00.669 INFO  [TestNG-tests-3] steps - Search for 'qwerty'
+2026-12-13 09:04:00.918 INFO  [TestNG-tests-1] steps - Open product 12
+2026-12-13 09:04:01.080 INFO  [TestNG-tests-1] steps - Set quantity to 2
+2026-12-13 09:04:01.135 INFO  [TestNG-tests-3] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:04:01.272 INFO  [TestNG-tests-2] steps - Search for 'nova'
+2026-12-13 09:04:01.353 INFO  [TestNG-tests-1] steps - Add to cart
+2026-12-13 09:04:01.574 INFO  [TestNG-tests-1] steps - Open the cart
+2026-12-13 09:04:01.900 INFO  [TestNG-tests-1] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:04:02.517 INFO  [TestNG-tests-3] DriverFactory - Started MicrosoftEdge 156.0.4314.58 (on Selenium Grid, with a window)
+2026-12-13 09:04:02.521 INFO  [TestNG-tests-3] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:04:02.536 INFO  [TestNG-tests-3] steps - Open the login page
+2026-12-13 09:04:02.675 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-13 09:04:02.729 INFO  [TestNG-tests-3] steps - Log in as Test 89977238 <test.89977238@example.com>
+2026-12-13 09:04:03.114 INFO  [TestNG-tests-3] steps - Open product 12
+2026-12-13 09:04:03.170 INFO  [TestNG-tests-3] steps - Set quantity to 2
+2026-12-13 09:04:03.315 INFO  [TestNG-tests-3] steps - Add to cart
+2026-12-13 09:04:03.446 INFO  [TestNG-tests-3] steps - Open the cart
+2026-12-13 09:04:03.655 INFO  [TestNG-tests-3] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:04:04.817 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:04:04.820 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:04:04.820 INFO  [TestNG-tests-2] steps - Open the products page
+2026-12-13 09:04:05.585 INFO  [TestNG-tests-2] steps - Search for 'buds'
+2026-12-13 09:04:06.354 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-13 09:04:08.452 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:04:08.456 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:04:08.457 INFO  [TestNG-tests-2] steps - Open the products page
+2026-12-13 09:04:09.226 INFO  [TestNG-tests-2] steps - Search for 'laptop'
+2026-12-13 09:04:10.126 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-13 09:04:12.046 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:04:12.050 INFO  [TestNG-tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:04:12.050 INFO  [TestNG-tests-2] steps - Open the products page
+2026-12-13 09:04:12.866 INFO  [TestNG-tests-2] steps - Search for 'qwerty'
+2026-12-13 09:04:13.150 INFO  [TestNG-tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-13 09:04:15.011 INFO  [TestNG-tests-2] DriverFactory - Started firefox 159.0.1 (on Selenium Grid, with a window)
+2026-12-13 09:04:15.017 INFO  [TestNG-tests-2] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:04:15.030 INFO  [TestNG-tests-2] steps - Open the login page
+2026-12-13 09:04:15.317 INFO  [TestNG-tests-2] steps - Log in as Test a7c5d3a1 <test.a7c5d3a1@example.com>
+2026-12-13 09:04:15.546 INFO  [TestNG-tests-2] steps - Open product 12
+2026-12-13 09:04:15.627 INFO  [TestNG-tests-2] steps - Set quantity to 2
+2026-12-13 09:04:15.883 INFO  [TestNG-tests-2] steps - Add to cart
+2026-12-13 09:04:16.126 INFO  [TestNG-tests-2] steps - Open the cart
+2026-12-13 09:04:16.353 INFO  [TestNG-tests-2] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+2026-12-13 09:04:16.913 INFO  [main] TestListener - ===== Suite 'Cross-browser' finished. Extent report: target/reports/extent-report.html =====
