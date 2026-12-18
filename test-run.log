@@ -1,0 +1,125 @@
+2026-12-18 23:50:52.904 INFO  [main] ConfigReader - Test environment: qa
+2026-12-18 23:50:52.909 INFO  [main] TestListener - ===== Suite 'Regression' started =====
+2026-12-18 23:51:24.924 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:24.925 INFO  [TestNG-test-Regression tests-1] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:24.925 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:24.977 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START CartTests.emptyCartRemovesEverything
+2026-12-18 23:51:24.977 INFO  [TestNG-test-Regression tests-1] TestListener - >>> START CartTests.couponDiscounts [QA10, 12, 2, 10%]
+2026-12-18 23:51:24.977 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START CartTests.expiredCouponIsRejected
+2026-12-18 23:51:27.109 INFO  [TestNG-test-Regression tests-2] steps - Open the cart page
+2026-12-18 23:51:27.109 INFO  [TestNG-test-Regression tests-3] steps - Open the cart page
+2026-12-18 23:51:27.109 INFO  [TestNG-test-Regression tests-1] steps - Open the cart page
+2026-12-18 23:51:27.236 INFO  [TestNG-test-Regression tests-3] steps - Apply coupon EXPIRED20
+2026-12-18 23:51:27.237 INFO  [TestNG-test-Regression tests-1] steps - Apply coupon QA10
+2026-12-18 23:51:27.245 INFO  [TestNG-test-Regression tests-2] steps - Empty the cart (and confirm)
+2026-12-18 23:51:27.551 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  CartTests.emptyCartRemovesEverything
+2026-12-18 23:51:27.846 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  CartTests.expiredCouponIsRejected
+2026-12-18 23:51:27.875 INFO  [TestNG-test-Regression tests-1] TestListener - <<< PASS  CartTests.couponDiscounts [QA10, 12, 2, 10%]
+2026-12-18 23:51:28.172 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:28.176 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START CartTests.lineTotalIsPriceTimesQuantity
+2026-12-18 23:51:28.200 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:28.557 INFO  [TestNG-test-Regression tests-2] steps - Log in as Test b015e9a0 <test.b015e9a0@example.com>
+2026-12-18 23:51:28.655 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:28.659 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START ProductTests.filterByCategory
+2026-12-18 23:51:28.662 INFO  [TestNG-test-Regression tests-3] steps - Open the products page
+2026-12-18 23:51:28.722 INFO  [TestNG-test-Regression tests-1] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:28.726 INFO  [TestNG-test-Regression tests-1] TestListener - >>> START CartTests.couponDiscounts [WELCOME100, 12, 1, 100]
+2026-12-18 23:51:29.055 INFO  [TestNG-test-Regression tests-3] steps - Filter by category Audio
+2026-12-18 23:51:29.117 INFO  [TestNG-test-Regression tests-1] steps - Open the cart page
+2026-12-18 23:51:29.250 INFO  [TestNG-test-Regression tests-1] steps - Apply coupon WELCOME100
+2026-12-18 23:51:29.383 INFO  [TestNG-test-Regression tests-2] steps - Open product 12
+2026-12-18 23:51:29.460 INFO  [TestNG-test-Regression tests-2] steps - Set quantity to 2
+2026-12-18 23:51:29.589 INFO  [TestNG-test-Regression tests-2] steps - Add to cart
+2026-12-18 23:51:29.613 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  ProductTests.filterByCategory
+2026-12-18 23:51:29.634 INFO  [TestNG-test-Regression tests-1] TestListener - <<< PASS  CartTests.couponDiscounts [WELCOME100, 12, 1, 100]
+2026-12-18 23:51:29.737 INFO  [TestNG-test-Regression tests-2] steps - Open the cart
+2026-12-18 23:51:29.938 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  CartTests.lineTotalIsPriceTimesQuantity
+2026-12-18 23:51:30.342 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:30.344 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START ProductTests.productDetails
+2026-12-18 23:51:30.344 INFO  [TestNG-test-Regression tests-3] steps - Open product 1
+2026-12-18 23:51:30.459 INFO  [TestNG-test-Regression tests-1] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:30.463 INFO  [TestNG-test-Regression tests-1] TestListener - >>> START CartTests.couponDiscounts [FLAT500, 7, 1, 500]
+2026-12-18 23:51:30.789 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  ProductTests.productDetails
+2026-12-18 23:51:30.927 INFO  [TestNG-test-Regression tests-1] steps - Open the cart page
+2026-12-18 23:51:31.119 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:31.131 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-18 23:51:31.132 INFO  [TestNG-test-Regression tests-2] steps - Open the products page
+2026-12-18 23:51:31.191 INFO  [TestNG-test-Regression tests-1] steps - Apply coupon FLAT500
+2026-12-18 23:51:31.472 INFO  [TestNG-test-Regression tests-2] steps - Search for 'nova'
+2026-12-18 23:51:31.639 INFO  [TestNG-test-Regression tests-1] TestListener - <<< PASS  CartTests.couponDiscounts [FLAT500, 7, 1, 500]
+2026-12-18 23:51:31.709 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:31.713 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START ProductTests.sortByPrice
+2026-12-18 23:51:31.716 INFO  [TestNG-test-Regression tests-3] steps - Open the products page
+2026-12-18 23:51:31.971 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=nova, expectedCount=5, mustContain=Nova]]
+2026-12-18 23:51:31.973 INFO  [TestNG-test-Regression tests-3] steps - Sort by price-asc
+2026-12-18 23:51:32.487 INFO  [TestNG-test-Regression tests-1] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:32.495 INFO  [TestNG-test-Regression tests-1] TestListener - >>> START CheckoutTests.invoiceIsAPdf
+2026-12-18 23:51:32.533 INFO  [TestNG-test-Regression tests-3] steps - Sort by price-desc
+2026-12-18 23:51:32.826 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:32.834 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-18 23:51:32.834 INFO  [TestNG-test-Regression tests-2] steps - Open the products page
+2026-12-18 23:51:32.889 INFO  [TestNG-test-Regression tests-1] steps - Open the cart page
+2026-12-18 23:51:32.983 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  ProductTests.sortByPrice
+2026-12-18 23:51:33.094 INFO  [TestNG-test-Regression tests-1] steps - Proceed to checkout
+2026-12-18 23:51:33.145 INFO  [TestNG-test-Regression tests-2] steps - Search for 'buds'
+2026-12-18 23:51:33.344 INFO  [TestNG-test-Regression tests-1] steps - Fill the shipping address for Asha Rao
+2026-12-18 23:51:33.478 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=buds, expectedCount=2, mustContain=Buds]]
+2026-12-18 23:51:33.608 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:33.610 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START CheckoutTests.placeOrderWithCoupon
+2026-12-18 23:51:33.957 INFO  [TestNG-test-Regression tests-3] steps - Open the cart page
+2026-12-18 23:51:34.119 INFO  [TestNG-test-Regression tests-3] steps - Apply coupon QA10
+2026-12-18 23:51:34.206 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:34.208 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-18 23:51:34.209 INFO  [TestNG-test-Regression tests-2] steps - Open the products page
+2026-12-18 23:51:34.376 INFO  [TestNG-test-Regression tests-1] steps - Choose payment: upi
+2026-12-18 23:51:34.472 INFO  [TestNG-test-Regression tests-1] steps - Place the order
+2026-12-18 23:51:34.481 INFO  [TestNG-test-Regression tests-3] steps - Proceed to checkout
+2026-12-18 23:51:34.499 INFO  [TestNG-test-Regression tests-2] steps - Search for 'laptop'
+2026-12-18 23:51:34.714 INFO  [TestNG-test-Regression tests-3] steps - Fill the shipping address for Asha Rao
+2026-12-18 23:51:34.843 INFO  [TestNG-test-Regression tests-1] TestListener - <<< PASS  CheckoutTests.invoiceIsAPdf
+2026-12-18 23:51:34.906 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=laptop, expectedCount=6, mustContain=Laptop]]
+2026-12-18 23:51:35.317 INFO  [TestNG-test-Regression tests-3] steps - Choose payment: cod
+2026-12-18 23:51:35.426 INFO  [TestNG-test-Regression tests-3] steps - Place the order
+2026-12-18 23:51:35.474 INFO  [TestNG-test-Regression tests-1] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:35.476 INFO  [TestNG-test-Regression tests-1] TestListener - >>> START LoginTests.customerCanLogIn
+2026-12-18 23:51:35.480 INFO  [TestNG-test-Regression tests-1] steps - Open the login page
+2026-12-18 23:51:35.700 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:35.701 INFO  [TestNG-test-Regression tests-1] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-18 23:51:35.706 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-18 23:51:35.707 INFO  [TestNG-test-Regression tests-2] steps - Open the products page
+2026-12-18 23:51:35.924 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  CheckoutTests.placeOrderWithCoupon
+2026-12-18 23:51:35.944 INFO  [TestNG-test-Regression tests-2] steps - Search for 'qwerty'
+2026-12-18 23:51:36.286 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  ProductTests.searchShowsMatchingProducts [SearchCase[term=qwerty, expectedCount=0, mustContain=]]
+2026-12-18 23:51:36.470 INFO  [TestNG-test-Regression tests-1] TestListener - <<< PASS  LoginTests.customerCanLogIn
+2026-12-18 23:51:36.494 INFO  [TestNG-test-Regression tests-3] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:36.580 INFO  [TestNG-test-Regression tests-3] TestListener - >>> START LoginTests.customerCanLogOut
+2026-12-18 23:51:36.609 INFO  [TestNG-test-Regression tests-3] steps - Open the login page
+2026-12-18 23:51:37.426 INFO  [TestNG-test-Regression tests-3] steps - Log in as Asha Rao <customer@qamadeeasy.shop>
+2026-12-18 23:51:37.493 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:37.497 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START LoginTests.loginMatrixFromExcel [valid customer]
+2026-12-18 23:51:37.498 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:37.702 INFO  [TestNG-test-Regression tests-2] steps - Log in as  <customer@qamadeeasy.shop>
+2026-12-18 23:51:37.875 INFO  [TestNG-test-Regression tests-3] steps - Log out
+2026-12-18 23:51:38.034 INFO  [TestNG-test-Regression tests-3] TestListener - <<< PASS  LoginTests.customerCanLogOut
+2026-12-18 23:51:38.470 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  LoginTests.loginMatrixFromExcel [valid customer]
+2026-12-18 23:51:38.866 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:38.869 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START LoginTests.loginMatrixFromExcel [valid admin]
+2026-12-18 23:51:38.871 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:38.987 INFO  [TestNG-test-Regression tests-2] steps - Log in as  <admin@qamadeeasy.shop>
+2026-12-18 23:51:39.218 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  LoginTests.loginMatrixFromExcel [valid admin]
+2026-12-18 23:51:39.610 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:39.613 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START LoginTests.loginMatrixFromExcel [locked account]
+2026-12-18 23:51:39.613 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:39.757 INFO  [TestNG-test-Regression tests-2] steps - Try to log in as locked@qamadeeasy.shop (expecting an error)
+2026-12-18 23:51:39.938 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  LoginTests.loginMatrixFromExcel [locked account]
+2026-12-18 23:51:40.329 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:40.331 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START LoginTests.loginMatrixFromExcel [wrong password]
+2026-12-18 23:51:40.331 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:40.464 INFO  [TestNG-test-Regression tests-2] steps - Try to log in as customer@qamadeeasy.shop (expecting an error)
+2026-12-18 23:51:40.654 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  LoginTests.loginMatrixFromExcel [wrong password]
+2026-12-18 23:51:41.029 INFO  [TestNG-test-Regression tests-2] DriverFactory - Started MicrosoftEdge 159.0.4402.55 (local, headless)
+2026-12-18 23:51:41.032 INFO  [TestNG-test-Regression tests-2] TestListener - >>> START LoginTests.loginMatrixFromExcel [unknown email]
+2026-12-18 23:51:41.033 INFO  [TestNG-test-Regression tests-2] steps - Open the login page
+2026-12-18 23:51:41.169 INFO  [TestNG-test-Regression tests-2] steps - Try to log in as nobody@qamadeeasy.shop (expecting an error)
+2026-12-18 23:51:41.368 INFO  [TestNG-test-Regression tests-2] TestListener - <<< PASS  LoginTests.loginMatrixFromExcel [unknown email]
+2026-12-18 23:51:41.629 INFO  [main] TestListener - ===== Suite 'Regression' finished. Extent report: target/reports/extent-report.html =====
