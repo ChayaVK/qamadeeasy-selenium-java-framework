@@ -1,0 +1,4 @@
+ls: cannot access 'target/allure-report': No such file or directory
+ls: cannot access 'target/cucumber': No such file or directory
+target/reports:
+extent-report.html
